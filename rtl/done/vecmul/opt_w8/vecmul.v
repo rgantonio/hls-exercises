@@ -6,7 +6,7 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="vecmul_vecmul,hls_ip_2023_2_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcku5p-ffvb676-2-e,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=4.664000,HLS_SYN_LAT=10,HLS_SYN_TPT=none,HLS_SYN_MEM=0,HLS_SYN_DSP=0,HLS_SYN_FF=582,HLS_SYN_LUT=34276,HLS_VERSION=2023_2_2}" *)
+(* CORE_GENERATION_INFO="vecmul_vecmul,hls_ip_2023_2_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcku5p-ffvb676-2-e,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=1.450000,HLS_SYN_LAT=514,HLS_SYN_TPT=none,HLS_SYN_MEM=0,HLS_SYN_DSP=0,HLS_SYN_FF=198,HLS_SYN_LUT=692,HLS_VERSION=2023_2_2}" *)
 
 module vecmul (
         ap_clk,
@@ -38,13 +38,13 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [511:0] A_TDATA;
+input  [63:0] A_TDATA;
 input   A_TVALID;
 output   A_TREADY;
-input  [511:0] B_TDATA;
+input  [63:0] B_TDATA;
 input   B_TVALID;
 output   B_TREADY;
-output  [511:0] C_TDATA;
+output  [255:0] C_TDATA;
 output   C_TVALID;
 input   C_TREADY;
 input  [31:0] loop_count;
@@ -73,47 +73,49 @@ reg    B_TDATA_blk_n;
 reg    C_TDATA_blk_n;
 reg    ap_enable_reg_pp0_iter1;
 reg    loop_count_blk_n;
-wire   [63:0] mul_ln13_fu_132_p2;
-reg   [63:0] mul_ln13_reg_353;
+wire   [7:0] temp_fu_124_p1;
+reg  signed [7:0] temp_reg_441;
 reg    ap_block_state2_pp0_stage0_iter0;
 reg    ap_block_state3_pp0_stage0_iter1;
 reg    ap_block_pp0_stage0_11001;
-wire   [63:0] mul_ln13_1_fu_158_p2;
-reg   [63:0] mul_ln13_1_reg_358;
-wire   [63:0] mul_ln13_2_fu_184_p2;
-reg   [63:0] mul_ln13_2_reg_363;
-wire   [63:0] mul_ln13_3_fu_210_p2;
-reg   [63:0] mul_ln13_3_reg_368;
-wire   [63:0] mul_ln13_4_fu_236_p2;
-reg   [63:0] mul_ln13_4_reg_373;
-wire   [63:0] mul_ln13_5_fu_262_p2;
-reg   [63:0] mul_ln13_5_reg_378;
-wire   [63:0] mul_ln13_6_fu_288_p2;
-reg   [63:0] mul_ln13_6_reg_383;
-wire   [63:0] mul_ln13_7_fu_314_p2;
-reg   [63:0] mul_ln13_7_reg_388;
+wire   [7:0] temp_1_fu_128_p1;
+reg  signed [7:0] temp_1_reg_446;
+reg  signed [7:0] temp_2_reg_451;
+reg  signed [7:0] temp_3_reg_456;
+reg  signed [7:0] temp_4_reg_461;
+reg  signed [7:0] temp_5_reg_466;
+reg  signed [7:0] temp_6_reg_471;
+reg  signed [7:0] temp_7_reg_476;
+reg  signed [7:0] temp_8_reg_481;
+reg  signed [7:0] temp_9_reg_486;
+reg  signed [7:0] temp_10_reg_491;
+reg  signed [7:0] temp_11_reg_496;
+reg  signed [7:0] temp_12_reg_501;
+reg  signed [7:0] temp_13_reg_506;
+reg  signed [7:0] temp_14_reg_511;
+reg  signed [7:0] temp_15_reg_516;
 reg    ap_block_state1;
 reg    ap_block_pp0_stage0_subdone;
 reg    ap_condition_pp0_exit_iter0_state2;
 reg   [31:0] b_fu_76;
 wire   [31:0] add_ln9_fu_118_p2;
 reg    ap_block_pp0_stage0_01001;
-wire  signed [63:0] mul_ln13_fu_132_p0;
-wire  signed [63:0] mul_ln13_fu_132_p1;
-wire  signed [63:0] mul_ln13_1_fu_158_p0;
-wire  signed [63:0] mul_ln13_1_fu_158_p1;
-wire  signed [63:0] mul_ln13_2_fu_184_p0;
-wire  signed [63:0] mul_ln13_2_fu_184_p1;
-wire  signed [63:0] mul_ln13_3_fu_210_p0;
-wire  signed [63:0] mul_ln13_3_fu_210_p1;
-wire  signed [63:0] mul_ln13_4_fu_236_p0;
-wire  signed [63:0] mul_ln13_4_fu_236_p1;
-wire  signed [63:0] mul_ln13_5_fu_262_p0;
-wire  signed [63:0] mul_ln13_5_fu_262_p1;
-wire  signed [63:0] mul_ln13_6_fu_288_p0;
-wire  signed [63:0] mul_ln13_6_fu_288_p1;
-wire  signed [63:0] mul_ln13_7_fu_314_p0;
-wire  signed [63:0] mul_ln13_7_fu_314_p1;
+wire   [15:0] mul_ln14_fu_283_p2;
+wire   [15:0] mul_ln14_1_fu_299_p2;
+wire   [15:0] mul_ln14_2_fu_315_p2;
+wire   [15:0] mul_ln14_3_fu_331_p2;
+wire   [15:0] mul_ln14_4_fu_347_p2;
+wire   [15:0] mul_ln14_5_fu_363_p2;
+wire   [15:0] mul_ln14_6_fu_379_p2;
+wire   [15:0] mul_ln14_7_fu_395_p2;
+wire  signed [31:0] sext_ln73_6_fu_385_p1;
+wire  signed [31:0] sext_ln73_5_fu_369_p1;
+wire  signed [31:0] sext_ln73_4_fu_353_p1;
+wire  signed [31:0] sext_ln73_3_fu_337_p1;
+wire  signed [31:0] sext_ln73_2_fu_321_p1;
+wire  signed [31:0] sext_ln73_1_fu_305_p1;
+wire  signed [31:0] sext_ln73_fu_289_p1;
+wire   [239:0] c_fu_401_p9;
 wire    ap_CS_fsm_state4;
 reg   [2:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
@@ -132,100 +134,100 @@ initial begin
 #0 b_fu_76 = 32'd0;
 end
 
-vecmul_mul_64s_64s_64_1_1 #(
+vecmul_mul_8s_8s_16_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U1(
-    .din0(mul_ln13_fu_132_p0),
-    .din1(mul_ln13_fu_132_p1),
-    .dout(mul_ln13_fu_132_p2)
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 8 ),
+    .dout_WIDTH( 16 ))
+mul_8s_8s_16_1_1_U1(
+    .din0(temp_1_reg_446),
+    .din1(temp_reg_441),
+    .dout(mul_ln14_fu_283_p2)
 );
 
-vecmul_mul_64s_64s_64_1_1 #(
+vecmul_mul_8s_8s_16_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U2(
-    .din0(mul_ln13_1_fu_158_p0),
-    .din1(mul_ln13_1_fu_158_p1),
-    .dout(mul_ln13_1_fu_158_p2)
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 8 ),
+    .dout_WIDTH( 16 ))
+mul_8s_8s_16_1_1_U2(
+    .din0(temp_3_reg_456),
+    .din1(temp_2_reg_451),
+    .dout(mul_ln14_1_fu_299_p2)
 );
 
-vecmul_mul_64s_64s_64_1_1 #(
+vecmul_mul_8s_8s_16_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U3(
-    .din0(mul_ln13_2_fu_184_p0),
-    .din1(mul_ln13_2_fu_184_p1),
-    .dout(mul_ln13_2_fu_184_p2)
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 8 ),
+    .dout_WIDTH( 16 ))
+mul_8s_8s_16_1_1_U3(
+    .din0(temp_5_reg_466),
+    .din1(temp_4_reg_461),
+    .dout(mul_ln14_2_fu_315_p2)
 );
 
-vecmul_mul_64s_64s_64_1_1 #(
+vecmul_mul_8s_8s_16_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U4(
-    .din0(mul_ln13_3_fu_210_p0),
-    .din1(mul_ln13_3_fu_210_p1),
-    .dout(mul_ln13_3_fu_210_p2)
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 8 ),
+    .dout_WIDTH( 16 ))
+mul_8s_8s_16_1_1_U4(
+    .din0(temp_7_reg_476),
+    .din1(temp_6_reg_471),
+    .dout(mul_ln14_3_fu_331_p2)
 );
 
-vecmul_mul_64s_64s_64_1_1 #(
+vecmul_mul_8s_8s_16_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U5(
-    .din0(mul_ln13_4_fu_236_p0),
-    .din1(mul_ln13_4_fu_236_p1),
-    .dout(mul_ln13_4_fu_236_p2)
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 8 ),
+    .dout_WIDTH( 16 ))
+mul_8s_8s_16_1_1_U5(
+    .din0(temp_9_reg_486),
+    .din1(temp_8_reg_481),
+    .dout(mul_ln14_4_fu_347_p2)
 );
 
-vecmul_mul_64s_64s_64_1_1 #(
+vecmul_mul_8s_8s_16_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U6(
-    .din0(mul_ln13_5_fu_262_p0),
-    .din1(mul_ln13_5_fu_262_p1),
-    .dout(mul_ln13_5_fu_262_p2)
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 8 ),
+    .dout_WIDTH( 16 ))
+mul_8s_8s_16_1_1_U6(
+    .din0(temp_11_reg_496),
+    .din1(temp_10_reg_491),
+    .dout(mul_ln14_5_fu_363_p2)
 );
 
-vecmul_mul_64s_64s_64_1_1 #(
+vecmul_mul_8s_8s_16_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U7(
-    .din0(mul_ln13_6_fu_288_p0),
-    .din1(mul_ln13_6_fu_288_p1),
-    .dout(mul_ln13_6_fu_288_p2)
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 8 ),
+    .dout_WIDTH( 16 ))
+mul_8s_8s_16_1_1_U7(
+    .din0(temp_13_reg_506),
+    .din1(temp_12_reg_501),
+    .dout(mul_ln14_6_fu_379_p2)
 );
 
-vecmul_mul_64s_64s_64_1_1 #(
+vecmul_mul_8s_8s_16_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U8(
-    .din0(mul_ln13_7_fu_314_p0),
-    .din1(mul_ln13_7_fu_314_p1),
-    .dout(mul_ln13_7_fu_314_p2)
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 8 ),
+    .dout_WIDTH( 16 ))
+mul_8s_8s_16_1_1_U8(
+    .din0(temp_15_reg_516),
+    .din1(temp_14_reg_511),
+    .dout(mul_ln14_7_fu_395_p2)
 );
 
 always @ (posedge ap_clk) begin
@@ -294,14 +296,22 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        mul_ln13_1_reg_358 <= mul_ln13_1_fu_158_p2;
-        mul_ln13_2_reg_363 <= mul_ln13_2_fu_184_p2;
-        mul_ln13_3_reg_368 <= mul_ln13_3_fu_210_p2;
-        mul_ln13_4_reg_373 <= mul_ln13_4_fu_236_p2;
-        mul_ln13_5_reg_378 <= mul_ln13_5_fu_262_p2;
-        mul_ln13_6_reg_383 <= mul_ln13_6_fu_288_p2;
-        mul_ln13_7_reg_388 <= mul_ln13_7_fu_314_p2;
-        mul_ln13_reg_353 <= mul_ln13_fu_132_p2;
+        temp_10_reg_491 <= {{A_TDATA[47:40]}};
+        temp_11_reg_496 <= {{B_TDATA[47:40]}};
+        temp_12_reg_501 <= {{A_TDATA[55:48]}};
+        temp_13_reg_506 <= {{B_TDATA[55:48]}};
+        temp_14_reg_511 <= {{A_TDATA[63:56]}};
+        temp_15_reg_516 <= {{B_TDATA[63:56]}};
+        temp_1_reg_446 <= temp_1_fu_128_p1;
+        temp_2_reg_451 <= {{A_TDATA[15:8]}};
+        temp_3_reg_456 <= {{B_TDATA[15:8]}};
+        temp_4_reg_461 <= {{A_TDATA[23:16]}};
+        temp_5_reg_466 <= {{B_TDATA[23:16]}};
+        temp_6_reg_471 <= {{A_TDATA[31:24]}};
+        temp_7_reg_476 <= {{B_TDATA[31:24]}};
+        temp_8_reg_481 <= {{A_TDATA[39:32]}};
+        temp_9_reg_486 <= {{B_TDATA[39:32]}};
+        temp_reg_441 <= temp_fu_124_p1;
     end
 end
 
@@ -454,7 +464,7 @@ always @ (*) begin
     endcase
 end
 
-assign C_TDATA = {{{{{{{{mul_ln13_7_reg_388}, {mul_ln13_6_reg_383}}, {mul_ln13_5_reg_378}}, {mul_ln13_4_reg_373}}, {mul_ln13_3_reg_368}}, {mul_ln13_2_reg_363}}, {mul_ln13_1_reg_358}}, {mul_ln13_reg_353}};
+assign C_TDATA = $signed(c_fu_401_p9);
 
 assign add_ln9_fu_118_p2 = (b_fu_76 + 32'd1);
 
@@ -496,38 +506,26 @@ always @ (*) begin
     ap_rst_n_inv = ~ap_rst_n;
 end
 
+assign c_fu_401_p9 = {{{{{{{{mul_ln14_7_fu_395_p2}, {sext_ln73_6_fu_385_p1}}, {sext_ln73_5_fu_369_p1}}, {sext_ln73_4_fu_353_p1}}, {sext_ln73_3_fu_337_p1}}, {sext_ln73_2_fu_321_p1}}, {sext_ln73_1_fu_305_p1}}, {sext_ln73_fu_289_p1}};
+
 assign icmp_ln9_fu_113_p2 = ((b_fu_76 == loop_count_in_sig) ? 1'b1 : 1'b0);
 
-assign mul_ln13_1_fu_158_p0 = {{B_TDATA[127:64]}};
+assign sext_ln73_1_fu_305_p1 = $signed(mul_ln14_1_fu_299_p2);
 
-assign mul_ln13_1_fu_158_p1 = {{A_TDATA[127:64]}};
+assign sext_ln73_2_fu_321_p1 = $signed(mul_ln14_2_fu_315_p2);
 
-assign mul_ln13_2_fu_184_p0 = {{B_TDATA[191:128]}};
+assign sext_ln73_3_fu_337_p1 = $signed(mul_ln14_3_fu_331_p2);
 
-assign mul_ln13_2_fu_184_p1 = {{A_TDATA[191:128]}};
+assign sext_ln73_4_fu_353_p1 = $signed(mul_ln14_4_fu_347_p2);
 
-assign mul_ln13_3_fu_210_p0 = {{B_TDATA[255:192]}};
+assign sext_ln73_5_fu_369_p1 = $signed(mul_ln14_5_fu_363_p2);
 
-assign mul_ln13_3_fu_210_p1 = {{A_TDATA[255:192]}};
+assign sext_ln73_6_fu_385_p1 = $signed(mul_ln14_6_fu_379_p2);
 
-assign mul_ln13_4_fu_236_p0 = {{B_TDATA[319:256]}};
+assign sext_ln73_fu_289_p1 = $signed(mul_ln14_fu_283_p2);
 
-assign mul_ln13_4_fu_236_p1 = {{A_TDATA[319:256]}};
+assign temp_1_fu_128_p1 = B_TDATA[7:0];
 
-assign mul_ln13_5_fu_262_p0 = {{B_TDATA[383:320]}};
-
-assign mul_ln13_5_fu_262_p1 = {{A_TDATA[383:320]}};
-
-assign mul_ln13_6_fu_288_p0 = {{B_TDATA[447:384]}};
-
-assign mul_ln13_6_fu_288_p1 = {{A_TDATA[447:384]}};
-
-assign mul_ln13_7_fu_314_p0 = {{B_TDATA[511:448]}};
-
-assign mul_ln13_7_fu_314_p1 = {{A_TDATA[511:448]}};
-
-assign mul_ln13_fu_132_p0 = B_TDATA[63:0];
-
-assign mul_ln13_fu_132_p1 = A_TDATA[63:0];
+assign temp_fu_124_p1 = A_TDATA[7:0];
 
 endmodule //vecmul

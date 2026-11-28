@@ -2,7 +2,7 @@
 
 `timescale 1 ns / 1 ps
 
-  (* use_dsp = "no" *)  module vecmul_mul_64s_64s_64_1_1(din0, din1, dout);
+  (* use_dsp = "no" *)  module axpy_mul_8s_32s_32_1_1(din0, din1, dout);
 parameter ID = 1;
 parameter NUM_STAGE = 0;
 parameter din0_WIDTH = 14;

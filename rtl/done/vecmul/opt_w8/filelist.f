@@ -2,5 +2,5 @@
 # Paths are relative to this folder. A '# ram:' line names a memory Vitis built; syn.py
 # parks such a point until a RAM macro replaces it.
 # top: vecmul
-vecmul_mul_64s_64s_64_1_1.v
+vecmul_mul_8s_8s_16_1_1.v
 vecmul.v

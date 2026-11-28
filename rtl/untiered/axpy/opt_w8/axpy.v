@@ -6,7 +6,7 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="axpy_axpy,hls_ip_2023_2_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcku5p-ffvb676-2-e,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=5.749000,HLS_SYN_LAT=10,HLS_SYN_TPT=none,HLS_SYN_MEM=0,HLS_SYN_DSP=0,HLS_SYN_FF=647,HLS_SYN_LUT=34880,HLS_VERSION=2023_2_2}" *)
+(* CORE_GENERATION_INFO="axpy_axpy,hls_ip_2023_2_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcku5p-ffvb676-2-e,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=5.511000,HLS_SYN_LAT=514,HLS_SYN_TPT=none,HLS_SYN_MEM=0,HLS_SYN_DSP=0,HLS_SYN_FF=359,HLS_SYN_LUT=8968,HLS_VERSION=2023_2_2}" *)
 
 module axpy (
         ap_clk,
@@ -40,16 +40,16 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [511:0] x_TDATA;
+input  [63:0] x_TDATA;
 input   x_TVALID;
 output   x_TREADY;
-input  [511:0] y_TDATA;
+input  [255:0] y_TDATA;
 input   y_TVALID;
 output   y_TREADY;
-output  [511:0] y_out_TDATA;
+output  [255:0] y_out_TDATA;
 output   y_out_TVALID;
 input   y_out_TREADY;
-input  [63:0] alpha;
+input  [31:0] alpha;
 input   alpha_ap_vld;
 input  [31:0] loop_count;
 input   loop_count_ap_vld;
@@ -64,8 +64,8 @@ reg y_out_TVALID;
  reg    ap_rst_n_inv;
 (* fsm_encoding = "none" *) reg   [2:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
-reg   [63:0] alpha_preg;
-reg  signed [63:0] alpha_in_sig;
+reg   [31:0] alpha_preg;
+reg  signed [31:0] alpha_in_sig;
 reg    alpha_ap_vld_preg;
 reg    alpha_ap_vld_in_sig;
 reg   [31:0] loop_count_preg;
@@ -76,61 +76,61 @@ reg    x_TDATA_blk_n;
 wire    ap_CS_fsm_pp0_stage0;
 reg    ap_enable_reg_pp0_iter0;
 wire    ap_block_pp0_stage0;
-wire   [0:0] icmp_ln10_fu_123_p2;
+wire   [0:0] icmp_ln10_fu_149_p2;
 reg    y_TDATA_blk_n;
 reg    y_out_TDATA_blk_n;
 reg    ap_enable_reg_pp0_iter1;
 reg    alpha_blk_n;
 reg    loop_count_blk_n;
-wire   [63:0] add_ln14_fu_147_p2;
-reg   [63:0] add_ln14_reg_415;
+wire   [31:0] add_ln15_fu_177_p2;
+reg   [31:0] add_ln15_reg_473;
 reg    ap_block_state2_pp0_stage0_iter0;
 reg    ap_block_state3_pp0_stage0_iter1;
 reg    ap_block_pp0_stage0_11001;
-wire   [63:0] add_ln14_1_fu_178_p2;
-reg   [63:0] add_ln14_1_reg_420;
-wire   [63:0] add_ln14_2_fu_209_p2;
-reg   [63:0] add_ln14_2_reg_425;
-wire   [63:0] add_ln14_3_fu_240_p2;
-reg   [63:0] add_ln14_3_reg_430;
-wire   [63:0] add_ln14_4_fu_271_p2;
-reg   [63:0] add_ln14_4_reg_435;
-wire   [63:0] add_ln14_5_fu_302_p2;
-reg   [63:0] add_ln14_5_reg_440;
-wire   [63:0] add_ln14_6_fu_333_p2;
-reg   [63:0] add_ln14_6_reg_445;
-wire   [63:0] add_ln14_7_fu_364_p2;
-reg   [63:0] add_ln14_7_reg_450;
+wire   [31:0] add_ln15_1_fu_212_p2;
+reg   [31:0] add_ln15_1_reg_478;
+wire   [31:0] add_ln15_2_fu_247_p2;
+reg   [31:0] add_ln15_2_reg_483;
+wire   [31:0] add_ln15_3_fu_282_p2;
+reg   [31:0] add_ln15_3_reg_488;
+wire   [31:0] add_ln15_4_fu_317_p2;
+reg   [31:0] add_ln15_4_reg_493;
+wire   [31:0] add_ln15_5_fu_352_p2;
+reg   [31:0] add_ln15_5_reg_498;
+wire   [31:0] add_ln15_6_fu_387_p2;
+reg   [31:0] add_ln15_6_reg_503;
+wire   [31:0] add_ln15_7_fu_422_p2;
+reg   [31:0] add_ln15_7_reg_508;
 reg    ap_block_state1;
 reg    ap_block_pp0_stage0_subdone;
 reg    ap_condition_pp0_exit_iter0_state2;
-reg   [31:0] b_fu_80;
-wire   [31:0] add_ln10_fu_128_p2;
+reg   [31:0] b_fu_106;
+wire   [31:0] add_ln10_fu_154_p2;
 reg    ap_block_pp0_stage0_01001;
-wire  signed [63:0] mul_ln14_fu_142_p0;
-wire   [63:0] mul_ln14_fu_142_p2;
-wire   [63:0] temp_fu_134_p1;
-wire  signed [63:0] mul_ln14_1_fu_173_p0;
-wire   [63:0] mul_ln14_1_fu_173_p2;
-wire   [63:0] temp_2_fu_153_p4;
-wire  signed [63:0] mul_ln14_2_fu_204_p0;
-wire   [63:0] mul_ln14_2_fu_204_p2;
-wire   [63:0] temp_4_fu_184_p4;
-wire  signed [63:0] mul_ln14_3_fu_235_p0;
-wire   [63:0] mul_ln14_3_fu_235_p2;
-wire   [63:0] temp_6_fu_215_p4;
-wire  signed [63:0] mul_ln14_4_fu_266_p0;
-wire   [63:0] mul_ln14_4_fu_266_p2;
-wire   [63:0] temp_8_fu_246_p4;
-wire  signed [63:0] mul_ln14_5_fu_297_p0;
-wire   [63:0] mul_ln14_5_fu_297_p2;
-wire   [63:0] temp_10_fu_277_p4;
-wire  signed [63:0] mul_ln14_6_fu_328_p0;
-wire   [63:0] mul_ln14_6_fu_328_p2;
-wire   [63:0] temp_12_fu_308_p4;
-wire  signed [63:0] mul_ln14_7_fu_359_p0;
-wire   [63:0] mul_ln14_7_fu_359_p2;
-wire   [63:0] temp_14_fu_339_p4;
+wire  signed [7:0] temp_1_fu_164_p1;
+wire   [31:0] mul_ln15_fu_172_p2;
+wire   [31:0] temp_fu_160_p1;
+wire  signed [7:0] temp_3_fu_193_p4;
+wire   [31:0] mul_ln15_1_fu_207_p2;
+wire   [31:0] temp_2_fu_183_p4;
+wire  signed [7:0] temp_5_fu_228_p4;
+wire   [31:0] mul_ln15_2_fu_242_p2;
+wire   [31:0] temp_4_fu_218_p4;
+wire  signed [7:0] temp_7_fu_263_p4;
+wire   [31:0] mul_ln15_3_fu_277_p2;
+wire   [31:0] temp_6_fu_253_p4;
+wire  signed [7:0] temp_9_fu_298_p4;
+wire   [31:0] mul_ln15_4_fu_312_p2;
+wire   [31:0] temp_8_fu_288_p4;
+wire  signed [7:0] temp_11_fu_333_p4;
+wire   [31:0] mul_ln15_5_fu_347_p2;
+wire   [31:0] temp_10_fu_323_p4;
+wire  signed [7:0] temp_13_fu_368_p4;
+wire   [31:0] mul_ln15_6_fu_382_p2;
+wire   [31:0] temp_12_fu_358_p4;
+wire  signed [7:0] temp_15_fu_403_p4;
+wire   [31:0] mul_ln15_7_fu_417_p2;
+wire   [31:0] temp_14_fu_393_p4;
 wire    ap_CS_fsm_state4;
 reg   [2:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
@@ -142,109 +142,109 @@ wire    ap_ce_reg;
 // power-on initialization
 initial begin
 #0 ap_CS_fsm = 3'd1;
-#0 alpha_preg = 64'd0;
+#0 alpha_preg = 32'd0;
 #0 alpha_ap_vld_preg = 1'b0;
 #0 loop_count_preg = 32'd0;
 #0 loop_count_ap_vld_preg = 1'b0;
 #0 ap_enable_reg_pp0_iter0 = 1'b0;
 #0 ap_enable_reg_pp0_iter1 = 1'b0;
-#0 b_fu_80 = 32'd0;
+#0 b_fu_106 = 32'd0;
 end
 
-axpy_mul_64s_64s_64_1_1 #(
+axpy_mul_8s_32s_32_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U1(
-    .din0(mul_ln14_fu_142_p0),
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 32 ),
+    .dout_WIDTH( 32 ))
+mul_8s_32s_32_1_1_U1(
+    .din0(temp_1_fu_164_p1),
     .din1(alpha_in_sig),
-    .dout(mul_ln14_fu_142_p2)
+    .dout(mul_ln15_fu_172_p2)
 );
 
-axpy_mul_64s_64s_64_1_1 #(
+axpy_mul_8s_32s_32_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U2(
-    .din0(mul_ln14_1_fu_173_p0),
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 32 ),
+    .dout_WIDTH( 32 ))
+mul_8s_32s_32_1_1_U2(
+    .din0(temp_3_fu_193_p4),
     .din1(alpha_in_sig),
-    .dout(mul_ln14_1_fu_173_p2)
+    .dout(mul_ln15_1_fu_207_p2)
 );
 
-axpy_mul_64s_64s_64_1_1 #(
+axpy_mul_8s_32s_32_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U3(
-    .din0(mul_ln14_2_fu_204_p0),
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 32 ),
+    .dout_WIDTH( 32 ))
+mul_8s_32s_32_1_1_U3(
+    .din0(temp_5_fu_228_p4),
     .din1(alpha_in_sig),
-    .dout(mul_ln14_2_fu_204_p2)
+    .dout(mul_ln15_2_fu_242_p2)
 );
 
-axpy_mul_64s_64s_64_1_1 #(
+axpy_mul_8s_32s_32_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U4(
-    .din0(mul_ln14_3_fu_235_p0),
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 32 ),
+    .dout_WIDTH( 32 ))
+mul_8s_32s_32_1_1_U4(
+    .din0(temp_7_fu_263_p4),
     .din1(alpha_in_sig),
-    .dout(mul_ln14_3_fu_235_p2)
+    .dout(mul_ln15_3_fu_277_p2)
 );
 
-axpy_mul_64s_64s_64_1_1 #(
+axpy_mul_8s_32s_32_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U5(
-    .din0(mul_ln14_4_fu_266_p0),
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 32 ),
+    .dout_WIDTH( 32 ))
+mul_8s_32s_32_1_1_U5(
+    .din0(temp_9_fu_298_p4),
     .din1(alpha_in_sig),
-    .dout(mul_ln14_4_fu_266_p2)
+    .dout(mul_ln15_4_fu_312_p2)
 );
 
-axpy_mul_64s_64s_64_1_1 #(
+axpy_mul_8s_32s_32_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U6(
-    .din0(mul_ln14_5_fu_297_p0),
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 32 ),
+    .dout_WIDTH( 32 ))
+mul_8s_32s_32_1_1_U6(
+    .din0(temp_11_fu_333_p4),
     .din1(alpha_in_sig),
-    .dout(mul_ln14_5_fu_297_p2)
+    .dout(mul_ln15_5_fu_347_p2)
 );
 
-axpy_mul_64s_64s_64_1_1 #(
+axpy_mul_8s_32s_32_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U7(
-    .din0(mul_ln14_6_fu_328_p0),
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 32 ),
+    .dout_WIDTH( 32 ))
+mul_8s_32s_32_1_1_U7(
+    .din0(temp_13_fu_368_p4),
     .din1(alpha_in_sig),
-    .dout(mul_ln14_6_fu_328_p2)
+    .dout(mul_ln15_6_fu_382_p2)
 );
 
-axpy_mul_64s_64s_64_1_1 #(
+axpy_mul_8s_32s_32_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .din0_WIDTH( 64 ),
-    .din1_WIDTH( 64 ),
-    .dout_WIDTH( 64 ))
-mul_64s_64s_64_1_1_U8(
-    .din0(mul_ln14_7_fu_359_p0),
+    .din0_WIDTH( 8 ),
+    .din1_WIDTH( 32 ),
+    .dout_WIDTH( 32 ))
+mul_8s_32s_32_1_1_U8(
+    .din0(temp_15_fu_403_p4),
     .din1(alpha_in_sig),
-    .dout(mul_ln14_7_fu_359_p2)
+    .dout(mul_ln15_7_fu_417_p2)
 );
 
 always @ (posedge ap_clk) begin
@@ -261,7 +261,7 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst_n_inv == 1'b1) begin
-        alpha_preg <= 64'd0;
+        alpha_preg <= 32'd0;
     end else begin
         if ((~((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b0)) & (1'b1 == alpha_ap_vld))) begin
             alpha_preg <= alpha;
@@ -327,22 +327,22 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_state1) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_fu_80 <= 32'd0;
-    end else if (((icmp_ln10_fu_123_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        b_fu_80 <= add_ln10_fu_128_p2;
+        b_fu_106 <= 32'd0;
+    end else if (((icmp_ln10_fu_149_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        b_fu_106 <= add_ln10_fu_154_p2;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        add_ln14_1_reg_420 <= add_ln14_1_fu_178_p2;
-        add_ln14_2_reg_425 <= add_ln14_2_fu_209_p2;
-        add_ln14_3_reg_430 <= add_ln14_3_fu_240_p2;
-        add_ln14_4_reg_435 <= add_ln14_4_fu_271_p2;
-        add_ln14_5_reg_440 <= add_ln14_5_fu_302_p2;
-        add_ln14_6_reg_445 <= add_ln14_6_fu_333_p2;
-        add_ln14_7_reg_450 <= add_ln14_7_fu_364_p2;
-        add_ln14_reg_415 <= add_ln14_fu_147_p2;
+        add_ln15_1_reg_478 <= add_ln15_1_fu_212_p2;
+        add_ln15_2_reg_483 <= add_ln15_2_fu_247_p2;
+        add_ln15_3_reg_488 <= add_ln15_3_fu_282_p2;
+        add_ln15_4_reg_493 <= add_ln15_4_fu_317_p2;
+        add_ln15_5_reg_498 <= add_ln15_5_fu_352_p2;
+        add_ln15_6_reg_503 <= add_ln15_6_fu_387_p2;
+        add_ln15_7_reg_508 <= add_ln15_7_fu_422_p2;
+        add_ln15_reg_473 <= add_ln15_fu_177_p2;
     end
 end
 
@@ -381,7 +381,7 @@ end
 assign ap_ST_fsm_state4_blk = 1'b0;
 
 always @ (*) begin
-    if ((icmp_ln10_fu_123_p2 == 1'd1)) begin
+    if ((icmp_ln10_fu_149_p2 == 1'd1)) begin
         ap_condition_pp0_exit_iter0_state2 = 1'b1;
     end else begin
         ap_condition_pp0_exit_iter0_state2 = 1'b0;
@@ -445,7 +445,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln10_fu_123_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln10_fu_149_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         x_TDATA_blk_n = x_TVALID;
     end else begin
         x_TDATA_blk_n = 1'b1;
@@ -453,7 +453,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln10_fu_123_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln10_fu_149_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         x_TREADY = 1'b1;
     end else begin
         x_TREADY = 1'b0;
@@ -461,7 +461,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln10_fu_123_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln10_fu_149_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         y_TDATA_blk_n = y_TVALID;
     end else begin
         y_TDATA_blk_n = 1'b1;
@@ -469,7 +469,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln10_fu_123_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln10_fu_149_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         y_TREADY = 1'b1;
     end else begin
         y_TREADY = 1'b0;
@@ -502,9 +502,9 @@ always @ (*) begin
             end
         end
         ap_ST_fsm_pp0_stage0 : begin
-            if ((~((icmp_ln10_fu_123_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1)) & ~((ap_enable_reg_pp0_iter1 == 1'b1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b0) & (1'b1 == ap_CS_fsm_pp0_stage0)))) begin
+            if ((~((icmp_ln10_fu_149_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1)) & ~((ap_enable_reg_pp0_iter1 == 1'b1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b0) & (1'b1 == ap_CS_fsm_pp0_stage0)))) begin
                 ap_NS_fsm = ap_ST_fsm_pp0_stage0;
-            end else if ((((ap_enable_reg_pp0_iter1 == 1'b1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b0) & (1'b1 == ap_CS_fsm_pp0_stage0)) | ((icmp_ln10_fu_123_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1)))) begin
+            end else if ((((ap_enable_reg_pp0_iter1 == 1'b1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b0) & (1'b1 == ap_CS_fsm_pp0_stage0)) | ((icmp_ln10_fu_149_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1)))) begin
                 ap_NS_fsm = ap_ST_fsm_state4;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_pp0_stage0;
@@ -519,23 +519,23 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln10_fu_128_p2 = (b_fu_80 + 32'd1);
+assign add_ln10_fu_154_p2 = (b_fu_106 + 32'd1);
 
-assign add_ln14_1_fu_178_p2 = (mul_ln14_1_fu_173_p2 + temp_2_fu_153_p4);
+assign add_ln15_1_fu_212_p2 = (mul_ln15_1_fu_207_p2 + temp_2_fu_183_p4);
 
-assign add_ln14_2_fu_209_p2 = (mul_ln14_2_fu_204_p2 + temp_4_fu_184_p4);
+assign add_ln15_2_fu_247_p2 = (mul_ln15_2_fu_242_p2 + temp_4_fu_218_p4);
 
-assign add_ln14_3_fu_240_p2 = (mul_ln14_3_fu_235_p2 + temp_6_fu_215_p4);
+assign add_ln15_3_fu_282_p2 = (mul_ln15_3_fu_277_p2 + temp_6_fu_253_p4);
 
-assign add_ln14_4_fu_271_p2 = (mul_ln14_4_fu_266_p2 + temp_8_fu_246_p4);
+assign add_ln15_4_fu_317_p2 = (mul_ln15_4_fu_312_p2 + temp_8_fu_288_p4);
 
-assign add_ln14_5_fu_302_p2 = (mul_ln14_5_fu_297_p2 + temp_10_fu_277_p4);
+assign add_ln15_5_fu_352_p2 = (mul_ln15_5_fu_347_p2 + temp_10_fu_323_p4);
 
-assign add_ln14_6_fu_333_p2 = (mul_ln14_6_fu_328_p2 + temp_12_fu_308_p4);
+assign add_ln15_6_fu_387_p2 = (mul_ln15_6_fu_382_p2 + temp_12_fu_358_p4);
 
-assign add_ln14_7_fu_364_p2 = (mul_ln14_7_fu_359_p2 + temp_14_fu_339_p4);
+assign add_ln15_7_fu_422_p2 = (mul_ln15_7_fu_417_p2 + temp_14_fu_393_p4);
 
-assign add_ln14_fu_147_p2 = (mul_ln14_fu_142_p2 + temp_fu_134_p1);
+assign add_ln15_fu_177_p2 = (mul_ln15_fu_172_p2 + temp_fu_160_p1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd1];
 
@@ -562,7 +562,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter0 = (((icmp_ln10_fu_123_p2 == 1'd0) & (y_TVALID == 1'b0)) | ((icmp_ln10_fu_123_p2 == 1'd0) & (x_TVALID == 1'b0)));
+    ap_block_state2_pp0_stage0_iter0 = (((icmp_ln10_fu_149_p2 == 1'd0) & (y_TVALID == 1'b0)) | ((icmp_ln10_fu_149_p2 == 1'd0) & (x_TVALID == 1'b0)));
 end
 
 always @ (*) begin
@@ -575,40 +575,40 @@ always @ (*) begin
     ap_rst_n_inv = ~ap_rst_n;
 end
 
-assign icmp_ln10_fu_123_p2 = ((b_fu_80 == loop_count_in_sig) ? 1'b1 : 1'b0);
+assign icmp_ln10_fu_149_p2 = ((b_fu_106 == loop_count_in_sig) ? 1'b1 : 1'b0);
 
-assign mul_ln14_1_fu_173_p0 = {{x_TDATA[127:64]}};
+assign temp_10_fu_323_p4 = {{y_TDATA[191:160]}};
 
-assign mul_ln14_2_fu_204_p0 = {{x_TDATA[191:128]}};
+assign temp_11_fu_333_p4 = {{x_TDATA[47:40]}};
 
-assign mul_ln14_3_fu_235_p0 = {{x_TDATA[255:192]}};
+assign temp_12_fu_358_p4 = {{y_TDATA[223:192]}};
 
-assign mul_ln14_4_fu_266_p0 = {{x_TDATA[319:256]}};
+assign temp_13_fu_368_p4 = {{x_TDATA[55:48]}};
 
-assign mul_ln14_5_fu_297_p0 = {{x_TDATA[383:320]}};
+assign temp_14_fu_393_p4 = {{y_TDATA[255:224]}};
 
-assign mul_ln14_6_fu_328_p0 = {{x_TDATA[447:384]}};
+assign temp_15_fu_403_p4 = {{x_TDATA[63:56]}};
 
-assign mul_ln14_7_fu_359_p0 = {{x_TDATA[511:448]}};
+assign temp_1_fu_164_p1 = x_TDATA[7:0];
 
-assign mul_ln14_fu_142_p0 = x_TDATA[63:0];
+assign temp_2_fu_183_p4 = {{y_TDATA[63:32]}};
 
-assign temp_10_fu_277_p4 = {{y_TDATA[383:320]}};
+assign temp_3_fu_193_p4 = {{x_TDATA[15:8]}};
 
-assign temp_12_fu_308_p4 = {{y_TDATA[447:384]}};
+assign temp_4_fu_218_p4 = {{y_TDATA[95:64]}};
 
-assign temp_14_fu_339_p4 = {{y_TDATA[511:448]}};
+assign temp_5_fu_228_p4 = {{x_TDATA[23:16]}};
 
-assign temp_2_fu_153_p4 = {{y_TDATA[127:64]}};
+assign temp_6_fu_253_p4 = {{y_TDATA[127:96]}};
 
-assign temp_4_fu_184_p4 = {{y_TDATA[191:128]}};
+assign temp_7_fu_263_p4 = {{x_TDATA[31:24]}};
 
-assign temp_6_fu_215_p4 = {{y_TDATA[255:192]}};
+assign temp_8_fu_288_p4 = {{y_TDATA[159:128]}};
 
-assign temp_8_fu_246_p4 = {{y_TDATA[319:256]}};
+assign temp_9_fu_298_p4 = {{x_TDATA[39:32]}};
 
-assign temp_fu_134_p1 = y_TDATA[63:0];
+assign temp_fu_160_p1 = y_TDATA[31:0];
 
-assign y_out_TDATA = {{{{{{{{add_ln14_7_reg_450}, {add_ln14_6_reg_445}}, {add_ln14_5_reg_440}}, {add_ln14_4_reg_435}}, {add_ln14_3_reg_430}}, {add_ln14_2_reg_425}}, {add_ln14_1_reg_420}}, {add_ln14_reg_415}};
+assign y_out_TDATA = {{{{{{{{add_ln15_7_reg_508}, {add_ln15_6_reg_503}}, {add_ln15_5_reg_498}}, {add_ln15_4_reg_493}}, {add_ln15_3_reg_488}}, {add_ln15_2_reg_483}}, {add_ln15_1_reg_478}}, {add_ln15_reg_473}};
 
 endmodule //axpy

@@ -1,7 +1,7 @@
 // 
 // Politecnico di Milano
-// Code created using PandA - Version: PandA 2026.11 - Revision cda4db2e724df357f749c0c41b12bdc065462ced-HEAD - Date 2026-11-05T10:05:26
-// Bambu executed with: 'bambu' '--top-fname=vecmul' '--device-name=nangate45' '--clock-period=10' '--compiler=I386_CLANG16' '--generate-interface=INFER' '-DDATA_T=int64_t' '-DSIZE_N=512' '-DBAMBU_LANES=8' '--std=c++14' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/include/bambu' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/tier_done/vecmul/src' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/tier_done/vecmul/vectors/n512' 'vecmul.cpp'
+// Code created using PandA - Version: PandA 2026.11 - Revision cda4db2e724df357f749c0c41b12bdc065462ced-HEAD - Date 2026-11-28T15:22:14
+// Bambu executed with: 'bambu' '--top-fname=vecmul' '--device-name=nangate45' '--clock-period=10' '--compiler=I386_CLANG16' '--generate-interface=INFER' '-DDATA_T=int8_t' '-DACC_T=int32_t' '-DSIZE_N=4096' '-DBAMBU_LANES=8' '--std=c++14' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/include/bambu' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/tier_done/vecmul/src' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/tier_done/vecmul/vectors/n4096' 'vecmul.cpp'
 // 
 // Send any bug to: panda-info@polimi.it
 // ************************************************************************
@@ -115,6 +115,62 @@ endmodule
 // Copyright (C) 2004-2026 Politecnico di Milano
 // Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
 // License: MIT
+`ifndef _UIdata_converter_FU_DEFINED
+`define _UIdata_converter_FU_DEFINED
+`timescale 1ns / 1ps
+module UIdata_converter_FU(in1,
+  out1);
+  parameter BITSIZE_in1=1,
+    BITSIZE_out1=1;
+  // IN
+  input [BITSIZE_in1-1:0] in1;
+  // OUT
+  output signed [BITSIZE_out1-1:0] out1;
+  generate
+  if (BITSIZE_out1 <= BITSIZE_in1)
+  begin
+    assign out1 = in1[BITSIZE_out1-1:0];
+  end
+  else
+  begin
+    assign out1 = {{(BITSIZE_out1-BITSIZE_in1){1'b0}},in1};
+  end
+  endgenerate
+endmodule
+`endif
+
+// This component is part of the PANDA/BAMBU IP LIBRARY
+// Copyright (C) 2004-2026 Politecnico di Milano
+// Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
+// License: MIT
+`ifndef _IUdata_converter_FU_DEFINED
+`define _IUdata_converter_FU_DEFINED
+`timescale 1ns / 1ps
+module IUdata_converter_FU(in1,
+  out1);
+  parameter BITSIZE_in1=1,
+    BITSIZE_out1=1;
+  // IN
+  input signed [BITSIZE_in1-1:0] in1;
+  // OUT
+  output [BITSIZE_out1-1:0] out1;
+  generate
+  if (BITSIZE_out1 <= BITSIZE_in1)
+  begin
+    assign out1 = in1[BITSIZE_out1-1:0];
+  end
+  else
+  begin
+    assign out1 = {{(BITSIZE_out1-BITSIZE_in1){in1[BITSIZE_in1-1]}},in1};
+  end
+  endgenerate
+endmodule
+`endif
+
+// This component is part of the PANDA/BAMBU IP LIBRARY
+// Copyright (C) 2004-2026 Politecnico di Milano
+// Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
+// License: MIT
 `ifndef _multi_read_cond_FU_DEFINED
 `define _multi_read_cond_FU_DEFINED
 `timescale 1ns / 1ps
@@ -127,6 +183,109 @@ module multi_read_cond_FU(in1,
   // OUT
   output [BITSIZE_out1-1:0] out1;
   assign out1 = in1;
+endmodule
+`endif
+
+// This component is part of the PANDA/BAMBU IP LIBRARY
+// Copyright (C) 2004-2026 Politecnico di Milano
+// Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
+// License: MIT
+`ifndef _mul_node_FU_DEFINED
+`define _mul_node_FU_DEFINED
+`timescale 1ns / 1ps
+module mul_node_FU(clock,
+  in1,
+  in2,
+  out1);
+  parameter BITSIZE_in1=1,
+    BITSIZE_in2=1,
+    BITSIZE_out1=1,
+    PIPE_PARAMETER=0;
+  // IN
+  input clock;
+  input signed [BITSIZE_in1-1:0] in1;
+  input signed [BITSIZE_in2-1:0] in2;
+  // OUT
+  output signed [BITSIZE_out1-1:0] out1;
+  
+  generate
+    if(PIPE_PARAMETER==1)
+    begin
+      reg signed [BITSIZE_out1-1:0] out1_reg;
+      assign out1 = out1_reg;
+      always @(posedge clock)
+      begin
+        out1_reg <= in1 * in2;
+      end
+    end
+    else if(PIPE_PARAMETER>1)
+    begin
+      reg signed [BITSIZE_in1-1:0] in1_in;
+      reg signed [BITSIZE_in2-1:0] in2_in;
+      wire signed [BITSIZE_out1-1:0] mult_res;
+      reg signed [BITSIZE_out1-1:0] mul [PIPE_PARAMETER-2:0];
+      integer i;
+      assign mult_res = in1_in * in2_in;
+      always @(posedge clock)
+      begin
+        in1_in <= in1;
+        in2_in <= in2;
+        mul[PIPE_PARAMETER-2] <= mult_res;
+        for (i=0; i<PIPE_PARAMETER-2; i=i+1)
+          mul[i] <= mul[i+1];
+      end
+      assign out1 = mul[0];
+    end
+    else
+    begin
+      assign out1 = in1 * in2;
+    end
+    endgenerate
+
+endmodule
+`endif
+
+// This component is part of the PANDA/BAMBU IP LIBRARY
+// Copyright (C) 2004-2026 Politecnico di Milano
+// Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
+// License: MIT
+`ifndef _shr_node_FU_DEFINED
+`define _shr_node_FU_DEFINED
+`timescale 1ns / 1ps
+module shr_node_FU(in1,
+  in2,
+  out1);
+  parameter BITSIZE_in1=1,
+    BITSIZE_in2=1,
+    BITSIZE_out1=1,
+    PRECISION=1;
+  // IN
+  input signed [BITSIZE_in1-1:0] in1;
+  input [BITSIZE_in2-1:0] in2;
+  // OUT
+  output signed [BITSIZE_out1-1:0] out1;
+  `ifndef _SIM_HAVE_CLOG2
+    function integer log2;
+       input integer value;
+       integer temp_value;
+      begin
+        temp_value = value-1;
+        for (log2=0; temp_value>0; log2=log2+1)
+          temp_value = temp_value>>1;
+      end
+    endfunction
+  `endif
+  `ifdef _SIM_HAVE_CLOG2
+    localparam arg2_bitsize = $clog2(PRECISION);
+  `else
+    localparam arg2_bitsize = log2(PRECISION);
+  `endif
+  generate
+    if(BITSIZE_in2 > arg2_bitsize)
+      assign out1 = in1 >>> (in2[arg2_bitsize-1:0]);
+    else
+      assign out1 = in1 >>> in2;
+  endgenerate
 endmodule
 `endif
 
@@ -149,28 +308,6 @@ module ui_add_node_FU(in1,
   // OUT
   output [BITSIZE_out1-1:0] out1;
   assign out1 = in1 + in2;
-endmodule
-`endif
-
-// This component is part of the PANDA/BAMBU IP LIBRARY
-// Copyright (C) 2004-2026 Politecnico di Milano
-// Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
-// License: MIT
-`ifndef _ui_and_node_FU_DEFINED
-`define _ui_and_node_FU_DEFINED
-`timescale 1ns / 1ps
-module ui_and_node_FU(in1,
-  in2,
-  out1);
-  parameter BITSIZE_in1=1,
-    BITSIZE_in2=1,
-    BITSIZE_out1=1;
-  // IN
-  input [BITSIZE_in1-1:0] in1;
-  input [BITSIZE_in2-1:0] in2;
-  // OUT
-  output [BITSIZE_out1-1:0] out1;
-  assign out1 = in1 & in2;
 endmodule
 `endif
 
@@ -220,65 +357,6 @@ module ui_gep_node_FU(in1,
   assign in1_tmp = in1;
   assign in2_tmp = in2;generate if (BITSIZE_out1 > LSB_PARAMETER) assign out1[BITSIZE_out1-1:LSB_PARAMETER] = (in1_tmp[BITSIZE_out1-1:LSB_PARAMETER] + in2_tmp[BITSIZE_out1-1:LSB_PARAMETER]); else assign out1 = 0; endgenerate
   generate if (LSB_PARAMETER != 0 && BITSIZE_out1 > LSB_PARAMETER) assign out1[LSB_PARAMETER-1:0] = 0; endgenerate
-endmodule
-`endif
-
-// This component is part of the PANDA/BAMBU IP LIBRARY
-// Copyright (C) 2004-2026 Politecnico di Milano
-// Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
-// License: MIT
-`ifndef _ui_mul_node_FU_DEFINED
-`define _ui_mul_node_FU_DEFINED
-`timescale 1ns / 1ps
-module ui_mul_node_FU(clock,
-  in1,
-  in2,
-  out1);
-  parameter BITSIZE_in1=1,
-    BITSIZE_in2=1,
-    BITSIZE_out1=1,
-    PIPE_PARAMETER=0;
-  // IN
-  input clock;
-  input [BITSIZE_in1-1:0] in1;
-  input [BITSIZE_in2-1:0] in2;
-  // OUT
-  output [BITSIZE_out1-1:0] out1;
-  
-  generate
-    if(PIPE_PARAMETER==1)
-    begin
-      reg [BITSIZE_out1-1:0] out1_reg;
-      assign out1 = out1_reg;
-      always @(posedge clock)
-      begin
-        out1_reg <= in1 * in2;
-      end
-    end
-    else if(PIPE_PARAMETER>1)
-    begin
-      reg [BITSIZE_in1-1:0] in1_in;
-      reg [BITSIZE_in2-1:0] in2_in;
-      wire [BITSIZE_out1-1:0] mult_res;
-      reg [BITSIZE_out1-1:0] mul [PIPE_PARAMETER-2:0];
-      integer i;
-      assign mult_res = in1_in * in2_in;
-      always @(posedge clock)
-      begin
-        in1_in <= in1;
-        in2_in <= in2;
-        mul[PIPE_PARAMETER-2] <= mult_res;
-        for (i=0; i<PIPE_PARAMETER-2; i=i+1)
-          mul[i] <= mul[i+1];
-      end
-      assign out1 = mul[0];
-    end
-    else
-    begin
-      assign out1 = in1 * in2;
-    end
-  endgenerate
-
 endmodule
 `endif
 
