@@ -9,6 +9,7 @@
 // takes exactly the type cases 1 and 2 use.
 #pragma once
 #include <cstdint>
+#include <type_traits>
 
 // hlslib's DataPack bounds-checks Get/Set with std::stringstream unless
 // HLSLIB_SYNTHESIS is set, and Vitis's csynth front end cannot parse that.
@@ -33,6 +34,10 @@ typedef ACC_T acc_t;
 typedef data_t acc_t;
 #endif
 typedef dace::vec<acc_t, W> vacc_t;  // one output beat
+// acc_t's unsigned twin: a product or sum that may leave acc_t's range is formed in it and cast
+// back, so it wraps at acc_t's width as forge's datapath does (signed overflow is undefined in
+// C++; g++ -fsanitize=undefined reports it).
+typedef typename std::make_unsigned<acc_t>::type uacc_t;
 
 // A run-time configuration pin, as forge's 32-bit config fields (loopCount, len): the
 // CSR manager drives them and the block samples them at start (forge D130). run_bench.tcl

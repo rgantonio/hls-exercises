@@ -355,7 +355,7 @@ The first runs had the size fixed at compile time, so every size was its own har
 
 ### Tier A — `atax`, `bicg`, `mvt`, `gesummv`
 
-In the comparison from HCMP1 on, at `i8` and 64 × 64 (X118); the sizes below are the earlier proposal.
+From HCMP1 on (X118) the four run at `i8`, 64 × 64, W = 8, each in the stream order of forge's one-pass form (`mvt_v6`, `bicg_v4`, `atax_v4`, `gesummv_v3`), the form with the fewest beats; each kernel's README and `src/<kernel>.h` give the order and what the block holds (a bank of 64 int32 sums; atax's buffer of one row). The table below is the earlier proposal.
 
 | Kernel | Sizes | What `opt` needs |
 |---|---|---|
@@ -376,6 +376,8 @@ The sizes are a proposal until forge's tier A recipes set theirs (`docs/SIZES.md
 | `axpy` | n64, n512 | 1, 2, 4, 8, 16 | W = 1 | `y` in and `y_out` (forge open item 47); `alpha` is a 64-bit run-time pin (`scalars`). DaCe's transient `__tmp0[N]` is a RAM; `Vectorization` rejects the scalar. |
 
 Since HSYN1 (W = 1 to 16, `opt` and `dace`): 28 hardware points, 56 run points. The earlier sweeps (W = 1, 4, 8, then 1 to 32, with `unopt`) are in git history up to cbc2541. The two DaCe points with a RAM (`rowsum`, `axpy`) are parked in synthesis. **Status:** HLS side done (1aa2298); findings in each kernel's README. `matadd` and `rowsum` turned out to be `vecadd` and `vsum` exactly (same Verilog apart from names), which confirms that the 2-D shape and the restart live in the streamer and the pins.
+
+`matvec_col` (HCMP1, X118): matvec's column form (`recipes/matvec/matvec_v7.json`) at `i8`, m64_n64, W = 8: A a strip of W rows at a time, p again for every strip, q a beat of W sums a strip. Its row form is `dot`'s hardware with `len`.
 
 ### Later tiers
 

@@ -26,6 +26,7 @@
 // headers and testbenches use W only after including lanes.h.
 #pragma once
 #include <cstdint>
+#include <type_traits>
 
 #ifdef W
 #error "bench/include/bambu/lanes.h takes the lane count as -DBAMBU_LANES=<lanes>, not -DW (Bambu's co-simulation files include ac_int.h with the command's -D flags)"
@@ -53,6 +54,10 @@ typedef ACC_T acc_t;
 #else
 typedef data_t acc_t;
 #endif
+// acc_t's unsigned twin: a product or sum that may leave acc_t's range is formed in it and cast
+// back, so it wraps at acc_t's width as forge's datapath does (signed overflow is undefined in
+// C++; g++ -fsanitize=undefined reports it).
+typedef typename std::make_unsigned<acc_t>::type uacc_t;
 
 // A run-time configuration pin, as in the original.
 typedef uint32_t cfg_t;

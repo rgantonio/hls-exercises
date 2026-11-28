@@ -1,0 +1,23 @@
+{
+  "kernel": "bicg",
+  "tier": "a",
+  "forge_kernel": "polybench/bicg_types",
+  "forge_recipe": "recipes/bicg/bicg_v4.json (the stream order); bicg_v2_1 the other form",
+  "dtype": "int8",
+  "acc_dtype": "int32",
+  "forge_types": "i8",
+  "data": "full",
+  "seed": 0,
+  "sizes": [{"m": 64, "n": 64}],
+  "W": [8],
+  "iface": "axis",
+  "axis": ["A", "p", "r", "q", "s"],
+  "axis_register_mode": "off",
+  "valid": "n % W == 0 and n <= 64",
+  "config": {"loop_count": "m * n // W", "len": "n // W"},
+  "cflags": ["-std=c++14", "-DHLSLIB_SYNTHESIS", "-DAP_INT_MAX_W=4096", "-I{bench}/include", "-I{bench}/gen/dace_include"],
+  "tb": "src/tb_bicg.cpp",
+  "cases": {
+    "opt": {"top": "bicg", "src": ["src/bicg.cpp"], "per_w": true, "tripcount": {"BEAT": "loop_count"}}
+  }
+}

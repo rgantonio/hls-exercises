@@ -1,0 +1,23 @@
+{
+  "kernel": "mvt",
+  "tier": "a",
+  "forge_kernel": "polybench/mvt_types",
+  "forge_recipe": "recipes/mvt/mvt_v6.json (the stream order); mvt_v4_1_1, mvt_v5 the other forms",
+  "dtype": "int8",
+  "acc_dtype": "int32",
+  "forge_types": "i8",
+  "data": "full",
+  "seed": 0,
+  "sizes": [{"m": 64, "n": 64}],
+  "W": [8],
+  "iface": "axis",
+  "axis": ["A", "y1", "y2", "x1_in", "x2_in", "x1", "x2"],
+  "axis_register_mode": "off",
+  "valid": "n % W == 0 and n <= 64",
+  "config": {"loop_count": "m * n // W", "len": "n // W"},
+  "cflags": ["-std=c++14", "-DHLSLIB_SYNTHESIS", "-DAP_INT_MAX_W=4096", "-I{bench}/include", "-I{bench}/gen/dace_include"],
+  "tb": "src/tb_mvt.cpp",
+  "cases": {
+    "opt": {"top": "mvt", "src": ["src/mvt.cpp"], "per_w": true, "tripcount": {"BEAT": "loop_count"}}
+  }
+}

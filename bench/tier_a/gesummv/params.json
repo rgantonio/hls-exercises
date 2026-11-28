@@ -1,0 +1,24 @@
+{
+  "kernel": "gesummv",
+  "tier": "a",
+  "forge_kernel": "polybench/gesummv_types",
+  "forge_recipe": "recipes/gesummv/gesummv_v3.json (the stream order); gesummv_v2_1, gesummv_v2_1_1 the other forms",
+  "dtype": "int8",
+  "acc_dtype": "int32",
+  "forge_types": "i8",
+  "data": "full",
+  "seed": 0,
+  "sizes": [{"n": 64}],
+  "W": [8],
+  "iface": "axis",
+  "axis": ["A", "B", "x", "out"],
+  "axis_register_mode": "off",
+  "valid": "n % W == 0 and n <= 64",
+  "config": {"loop_count": "n * n // W", "len": "n // W"},
+  "scalars": ["alpha", "beta"],
+  "cflags": ["-std=c++14", "-DHLSLIB_SYNTHESIS", "-DAP_INT_MAX_W=4096", "-I{bench}/include", "-I{bench}/gen/dace_include"],
+  "tb": "src/tb_gesummv.cpp",
+  "cases": {
+    "opt": {"top": "gesummv", "src": ["src/gesummv.cpp"], "per_w": true, "tripcount": {"BEAT": "loop_count"}}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kernel": "matvec_col",
+  "tier": "untiered",
+  "forge_kernel": "blas/matvec",
+  "forge_recipe": "recipes/matvec/matvec_v7.json (col), recipes/matvec/matvec_v8.json (colbank)",
+  "dtype": "int8",
+  "acc_dtype": "int32",
+  "forge_types": "i8",
+  "data": "full",
+  "seed": 0,
+  "sizes": [{"m": 64, "n": 64}],
+  "W": [8],
+  "iface": "axis",
+  "axis": ["A", "p", "q"],
+  "axis_register_mode": "off",
+  "valid": "m % W == 0",
+  "config": {"loop_count": "m // W * n", "len": "n"},
+  "cflags": ["-std=c++14", "-DHLSLIB_SYNTHESIS", "-DAP_INT_MAX_W=4096", "-I{bench}/include", "-I{bench}/gen/dace_include"],
+  "tb": "src/tb_matvec_col.cpp",
+  "cases": {
+    "opt": {"top": "matvec_col", "src": ["src/matvec_col.cpp"], "per_w": true, "tripcount": {"BEAT": "loop_count"}}
+  }
+}
