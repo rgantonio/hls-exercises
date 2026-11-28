@@ -97,6 +97,65 @@ module beat_src #(
   end
 endmodule
 
+// One input stream in a kernel's own order, for streams that are not FILE's elements in turn:
+// NBEATS beats a task, lane l of beat k is element (k / BI) * SO + (k % BI) * SI + l * SL of
+// FILE. An operand streamed again for every row (snax-forge D112) is BI = its beats a row,
+// SO = 0, SI = W, SL = 1; matvec's column form reads A a strip of W rows at a time with
+// BI = N, SO = W * N, SI = 1, SL = N. Otherwise as beat_src.
+module str_src #(
+    parameter int W = 1,
+    parameter int EW = 64,
+    parameter int NELEM = 1,
+    parameter int NBEATS = 1,
+    parameter int BI = 1,
+    parameter int SO = 0,
+    parameter int SI = 1,
+    parameter int SL = 1,
+    parameter FILE = "IN_A.hex",
+    parameter int TASKS = 1,
+    parameter int STALL = 0,
+    parameter int SEED = 1
+) (
+    input  logic            clk,
+    input  logic            rst,
+    input  int              cycle,
+    output logic [EW*W-1:0] data,
+    output logic            valid,
+    input  logic            ready,
+    output int              sent,
+    output int              t_first   // cycle of the first beat taken
+);
+  logic [63:0] mem [0:NELEM-1];
+  integer seed;
+
+  function automatic logic [EW*W-1:0] pack(input int k);  // beat k of a task
+    logic [EW*W-1:0] v;
+    for (int l = 0; l < W; l++) v[EW*l +: EW] = mem[(k / BI) * SO + (k % BI) * SI + l * SL][EW-1:0];
+    return v;
+  endfunction
+
+  initial begin
+    seed = SEED;
+    sent = 0;
+    t_first = -1;
+    $readmemh(FILE, mem);
+    data = pack(0);
+  end
+
+  always @(posedge clk) begin
+    if (rst) valid <= 1'b0;
+    else begin
+      if (valid && ready) begin
+        sent <= sent + 1;
+        data <= pack((sent + 1) % NBEATS);
+        if (t_first < 0) t_first <= cycle;
+      end
+      if (valid && !ready) valid <= 1'b1;  // hold until taken
+      else valid <= ((sent + (valid && ready)) < TASKS * NBEATS) && (STALL == 0 || ($random(seed) & 3) != 0);
+    end
+  end
+endmodule
+
 // One output stream: NELEM expected elements in FILE, W per beat, the same for every task.
 module beat_chk #(
     parameter int W = 1,
