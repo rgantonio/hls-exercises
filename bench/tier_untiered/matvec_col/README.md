@@ -24,7 +24,7 @@ Size m64_n64 (full-range random data), W = 8. Bambu builds the same source; XLS'
 
 ## Results
 
-HCMP1 R7c (28 Nov 2026), 10 ns HLS clock, from the sources that compute everything every beat and branch only around the per-row reads and writes. Vitis's cycles are cosim's (RTL simulation) from `ap_start` to `ap_done`; loop II and iteration latency are csynth's. Bambu's (2026.11) are its testbench's, `tb/matvec_col_tb.sv`: `cycles` from the start pulse to the last output beat, `cycles_done` from the start pulse to `done_port`. Area, timing and energy per point come from snax-forge-experiments' `syn/` (HCMP1 R8).
+HCMP1 R7c and R7d (28 Nov 2026), 10 ns HLS clock. Vitis's cycles are cosim's (RTL simulation) from `ap_start` to `ap_done`; loop II and iteration latency are csynth's. Bambu's (2026.11) are its testbench's, `tb/matvec_col_tb.sv`: `cycles` from the start pulse to the last output beat, `cycles_done` from the start pulse to `done_port`. Area, timing and energy per point come from snax-forge-experiments' `syn/` (HCMP1 R8).
 
 | case | W | size | cycles | loop | trips | loop II | iteration latency | clock estimate (ns) |
 |---|---|---|---|---|---|---|---|---|
@@ -32,4 +32,4 @@ HCMP1 R7c (28 Nov 2026), 10 ns HLS clock, from the sources that compute everythi
 
 DSP 0, no RAM (`rtl/untiered/matvec_col/opt_w8/filelist.f` has no `# ram:` line).
 
-- Bambu: 1,024 cycles (`cycles_done` 1,025), 2 a beat. `BEAT` is one basic block; Bambu tries it at II 1 and 2 and reports `Loop pipelining not possible for loop (BB2)`, with no reason in its log. Every output matches, the stall run passes.
+- Bambu: 1,024 cycles (`cycles_done` 1,025), 2 a beat, the loop body in two control steps (the reads, then the products, the sums and the predicated q write). `BEAT` is one basic block. Bambu's scheduler logs `resMII=1` and `recMII=1` (verbosity 4): neither a resource nor the loop-carried dependence bounds II above 1, and the loop-free schedule has 7.25 ns of slack at 10 ns. It then tries II 1 and 2 (`maxII=2`) and logs `Loop pipelining not possible for loop (BB2)`, naming no constraint; Bambu's release build has no debug level that would. Every output matches, the stall run passes. (Built in R7c; the reason is from R7d's verbose rebuild.)

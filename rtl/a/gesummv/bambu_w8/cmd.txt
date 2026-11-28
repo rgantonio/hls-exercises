@@ -1,5 +1,5 @@
-# Bambu PandA 2026.11 rev cda4db2e; FSM states: 8
-# loop pipelining: none
+# Bambu PandA 2026.11 rev cda4db2e; FSM states: 6
+# loop pipelining: BB2 not possible
 # built at n64; gesummv.cpp is bench/tier_a/gesummv/src/gesummv.cpp with:
 #   #pragma HLS interface port=A mode=axis
 #   #pragma HLS interface port=B mode=axis

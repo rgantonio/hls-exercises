@@ -22,7 +22,7 @@ Size m64_n64 (full-range random data), W = 8. Bambu builds the same source; XLS'
 
 ## Results
 
-HCMP1 R7c (28 Nov 2026), 10 ns HLS clock, from the sources that compute everything every beat and branch only around the per-row reads and writes. Vitis's cycles are cosim's (RTL simulation) from `ap_start` to `ap_done`; loop II and iteration latency are csynth's. Bambu's (2026.11) are its testbench's, `tb/mvt_tb.sv`: `cycles` from the start pulse to the last output beat, `cycles_done` from the start pulse to `done_port`. Area, timing and energy per point come from snax-forge-experiments' `syn/` (HCMP1 R8).
+HCMP1 R7d (28 Nov 2026), 10 ns HLS clock. Vitis's cycles are cosim's (RTL simulation) from `ap_start` to `ap_done`; loop II and iteration latency are csynth's. Bambu's (2026.11) are its testbench's, `tb/mvt_tb.sv`: `cycles` from the start pulse to the last output beat, `cycles_done` from the start pulse to `done_port`. Area, timing and energy per point come from snax-forge-experiments' `syn/` (HCMP1 R8).
 
 | case | W | size | cycles | loop | trips | loop II | iteration latency | clock estimate (ns) |
 |---|---|---|---|---|---|---|---|---|
@@ -30,4 +30,4 @@ HCMP1 R7c (28 Nov 2026), 10 ns HLS clock, from the sources that compute everythi
 
 DSP 0, no RAM (`rtl/a/mvt/opt_w8/filelist.f` has no `# ram:` line).
 
-- Bambu: 3,072 cycles (`cycles_done` 3,073), 6 a beat, no loop-pipelining line: the loop is still more than one basic block: indexing the completely partitioned bank by the beat-in-row counter k becomes a switch over k, and its out-of-range default (k ≥ 8, never taken) leaves the loop to the function's return, a branch at each access (the CFG of a Bambu run with `--print-dot`, HCMP1 R7c). The per-row reads are predicated, not what splits it. Every output matches, the stall run passes.
+- Bambu: 3,072 cycles (`cycles_done` 3,073), 6 a beat, no loop-pipelining line: the loop is still more than one basic block: Bambu turns the access to the completely partitioned bank, indexed by `k & (R - 1)`, into a switch over 0 to 7 whose default leaves the loop to the function's return, a branch at each access (the CFG of a Bambu run with `--print-dot`, HCMP1 R7c and R7d). The mask keeps the index in range but does not remove the default. Vitis's Verilog is the same circuit as with `bank[k]` (R7c) once its line-numbered names are masked. Every output matches, the stall run passes.

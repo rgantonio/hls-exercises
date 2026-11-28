@@ -22,12 +22,12 @@ Size n64 (full-range random data), W = 8. Bambu builds the same source; XLS's ve
 
 ## Results
 
-HCMP1 R7c (28 Nov 2026), 10 ns HLS clock, from the sources that compute everything every beat and branch only around the per-row reads and writes. Vitis's cycles are cosim's (RTL simulation) from `ap_start` to `ap_done`; loop II and iteration latency are csynth's. Bambu's (2026.11) are its testbench's, `tb/gesummv_tb.sv`: `cycles` from the start pulse to the last output beat, `cycles_done` from the start pulse to `done_port`. Area, timing and energy per point come from snax-forge-experiments' `syn/` (HCMP1 R8).
+HCMP1 R7d (28 Nov 2026), 10 ns HLS clock. Vitis's cycles are cosim's (RTL simulation) from `ap_start` to `ap_done`; loop II and iteration latency are csynth's. Bambu's (2026.11) are its testbench's, `tb/gesummv_tb.sv`: `cycles` from the start pulse to the last output beat, `cycles_done` from the start pulse to `done_port`. Area, timing and energy per point come from snax-forge-experiments' `syn/` (HCMP1 R8).
 
 | case | W | size | cycles | loop | trips | loop II | iteration latency | clock estimate (ns) |
 |---|---|---|---|---|---|---|---|---|
-| opt | 8 | n64 | 514 | `BEAT` | 512 | 1 | 2 | 5.34 |
+| opt | 8 | n64 | 514 | `BEAT` | 512 | 1 | 2 | 5.06 |
 
 DSP 0, no RAM (`rtl/a/gesummv/opt_w8/filelist.f` has no `# ram:` line).
 
-- Bambu: 1,599 cycles (`cycles_done` 1,601), about 3 a beat, no loop-pipelining line: `BEAT` is three basic blocks; the branch on a row's last beat (`cnt == len`) leads to a block holding `beta` times B's sum, the add and the `out` write (the compiler sank the product into the write's branch), so the branch holds more than the write. Every output matches, the stall run passes.
+- Bambu: 1,024 cycles (`cycles_done` 1,025), 2 a beat. `BEAT` is now one basic block, the reads in one control step and the products, sums and predicated `out` write in the next. Bambu's scheduler logs `resMII=1` and `recMII=1` (verbosity 4): neither a resource nor the loop-carried dependence bounds II above 1, and the loop-free schedule has 7.25 ns of slack at 10 ns. It then tries II 1 and 2 (`maxII=2`) and logs `Loop pipelining not possible for loop (BB2)`, naming no constraint; Bambu's release build has no debug level that would. Every output matches, the stall run passes.

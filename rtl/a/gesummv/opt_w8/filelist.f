@@ -2,6 +2,6 @@
 # Paths are relative to this folder. A '# ram:' line names a memory Vitis built; syn.py
 # parks such a point until a RAM macro replaces it.
 # top: gesummv
-gesummv_mul_32s_32s_32_1_1.v
+gesummv_mul_19s_32s_32_1_1.v
 gesummv_mul_8s_8s_16_1_1.v
 gesummv.v

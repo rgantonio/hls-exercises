@@ -26,11 +26,11 @@ Written by `bench/bambu.py` from `results_staging/bambu_cycles.csv`. Case `bambu
 
 | size | W = 8 |
 |---|---|
-| n64 | 1599 (199.88) |
+| n64 | 1024 (128.00) |
 
 | W | FSM states | loop pipelining | cycles_done (n64) | latency (n64) | portable |
 |---|---|---|---|---|---|
-| 8 | 8 | - | 1601 | 23 | yes |
+| 8 | 6 | BB2 not possible | 1025 | 15 | yes |
 
 ## mvt
 
