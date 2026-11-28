@@ -23,6 +23,7 @@ const int NB = M * KB;              // beats in A and in p
 const int NMAX = 64;                // s's sums the hardware holds, as forge's R x W bank
 const int R = NMAX / W;             // bank rows: beats a row at most
 static_assert(NC % W == 0, "the columns must be a multiple of W");
+static_assert((R & (R - 1)) == 0, "R must be a power of 2: the bank index is masked to R - 1");
 static_assert(NC <= NMAX, "s must fit the bank");
 
 // snax-forge kernels/polybench/bicg_types.py:  q = A @ p; s = A.T @ r, at forge's i8 preset, in

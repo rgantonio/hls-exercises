@@ -18,8 +18,9 @@ void atax(const vec_t A[NB], const vec_t x[NB], vacc_t y[KB], cfg_t loop_count, 
 BEAT:
     for (cfg_t b = 0; b < beats; b++) {
         vec_t a = A[b], xb = x[b];
-        vec_t old = buf[k];
-        vacc_t bk = bank[k];
+        const cfg_t ki = k & (R - 1);  // k < len <= R: the mask only tells the tool the index stays in the buffer and bank
+        vec_t old = buf[ki];
+        vacc_t bk = bank[ki];
         bool first = k == 0, last = k + 1 == T, fresh = b < 2 * T;
         acc_t d = 0;
         vacc_t nv = 0;  // every lane is written below; = 0 keeps set_lane from reading an indeterminate value (BAM3)
@@ -29,8 +30,8 @@ BEAT:
             acc_t c = fresh ? (acc_t)0 : lane(bk, l);
             set_lane(nv, l, (acc_t)((uacc_t)c + (uacc_t)((acc_t)lane(old, l) * tp)));  // y may pass int32 and wraps
         }
-        bank[k] = nv;
-        buf[k] = a;
+        bank[ki] = nv;
+        buf[ki] = a;
         acc_t sum = (first ? (acc_t)0 : acc) + d;
         acc = sum;
         tp = last ? sum : tp;
@@ -39,8 +40,9 @@ BEAT:
     const bool one_row = beats <= T;  // the bank holds nothing yet
 DRAIN:
     for (cfg_t j = 0; j < T; j++) {
-        vec_t old = buf[j];
-        vacc_t bk = bank[j];
+        const cfg_t ji = j & (R - 1);  // as ki
+        vec_t old = buf[ji];
+        vacc_t bk = bank[ji];
         vacc_t nv = 0;  // every lane is written below; = 0 keeps set_lane from reading an indeterminate value (BAM3)
     DLANE:
         for (int l = 0; l < W; l++) {

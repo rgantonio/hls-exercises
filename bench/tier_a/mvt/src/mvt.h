@@ -23,6 +23,7 @@ const int NB = M * KB;              // beats in A and in y1
 const int NMAX = 64;                // x2's sums the hardware holds, as forge's R x W bank
 const int R = NMAX / W;             // bank rows: beats a row at most
 static_assert(NC % W == 0, "the columns must be a multiple of W");
+static_assert((R & (R - 1)) == 0, "R must be a power of 2: the bank index is masked to R - 1");
 static_assert(NC <= NMAX, "x2 must fit the bank");
 
 // snax-forge kernels/polybench/mvt_types.py:  x1 += A @ y1; x2 += A.T @ y2, at forge's i8

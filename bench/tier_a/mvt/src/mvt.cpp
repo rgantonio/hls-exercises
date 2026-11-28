@@ -29,7 +29,8 @@ BEAT:
         vacc_t seed2 = 0;
         if (row0) seed2 = x2_in[kin++];
         acc_t ynow = first ? (acc_t)y2r : yv;
-        vacc_t bk = bank[k];
+        const cfg_t ki = k & (R - 1);  // k < len <= R: the mask only tells the tool the index stays in the bank
+        vacc_t bk = bank[ki];
         vacc_t cur = row0 ? seed2 : bk;
         acc_t s = 0;
         vacc_t nv = 0;  // every lane is written below; = 0 keeps set_lane from reading an indeterminate value (BAM3)
@@ -38,7 +39,7 @@ BEAT:
             s += (acc_t)lane(a, l) * (acc_t)lane(y, l);
             set_lane(nv, l, (acc_t)((uacc_t)lane(cur, l) + (uacc_t)((acc_t)lane(a, l) * ynow)));  // x2 starts anywhere in int32
         }
-        bank[k] = nv;
+        bank[ki] = nv;
         acc_t sum = (acc_t)((uacc_t)(first ? seed1 : acc) + (uacc_t)s);  // x1 starts anywhere in int32
         if (last) x1[rout++] = sum;
         if (b + T >= beats) x2[kout++] = nv;

@@ -12,7 +12,7 @@ Axis, in that order (`src/gesummv.h`): A and B row-major, W columns a beat; x's 
 
 | Case | Top | What runs |
 |---|---|---|
-| `opt` | `gesummv` (`src/gesummv.cpp`) | `directives_opt.tcl`: `BEAT` pipelined at II = 1, `LANE` unrolled: two dot products a row, then α and β at the row's last beat. |
+| `opt` | `gesummv` (`src/gesummv.cpp`) | `directives_opt.tcl`: `BEAT` pipelined at II = 1, `LANE` unrolled: two dot products a row sharing x, each beat's α · (A's part) + β · (B's part) added to the row's result. |
 
 Size n64 (full-range random data), W = 8. Bambu builds the same source; XLS's version is dslx-exercises' `kernels/a/gesummv`.
 

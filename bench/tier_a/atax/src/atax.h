@@ -23,6 +23,7 @@ const int NB = M * KB;              // beats in A and in x
 const int NMAX = 64;                // y's sums the hardware holds, as forge's R x W bank
 const int R = NMAX / W;             // bank rows: beats a row at most
 static_assert(NC % W == 0, "the columns must be a multiple of W");
+static_assert((R & (R - 1)) == 0, "R must be a power of 2: the bank index is masked to R - 1");
 static_assert(NC <= NMAX, "y and a row of A must fit the bank and the buffer");
 
 // snax-forge kernels/polybench/atax_types.py:  y = A.T @ (A @ x), at forge's i8 preset, in the

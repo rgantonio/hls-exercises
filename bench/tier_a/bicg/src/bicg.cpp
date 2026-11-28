@@ -21,7 +21,8 @@ BEAT:
         data_t rr = 0;
         if (first) rr = r[rin++];
         acc_t rnow = first ? (acc_t)rr : rv;
-        vacc_t bk = bank[k];
+        const cfg_t ki = k & (R - 1);  // k < len <= R: the mask only tells the tool the index stays in the bank
+        vacc_t bk = bank[ki];
         acc_t d = 0;
         vacc_t nv = 0;  // every lane is written below; = 0 keeps set_lane from reading an indeterminate value (BAM3)
     LANE:
@@ -30,7 +31,7 @@ BEAT:
             acc_t c = b < T ? (acc_t)0 : lane(bk, l);
             set_lane(nv, l, (acc_t)(c + (acc_t)lane(a, l) * rnow));
         }
-        bank[k] = nv;
+        bank[ki] = nv;
         acc_t sum = (first ? (acc_t)0 : acc) + d;
         if (last) q[qout++] = sum;
         if (b + T >= beats) s[kout++] = nv;
