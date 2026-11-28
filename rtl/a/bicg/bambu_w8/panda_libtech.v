@@ -1,6 +1,6 @@
 // 
 // Politecnico di Milano
-// Code created using PandA - Version: PandA 2026.11 - Revision cda4db2e724df357f749c0c41b12bdc065462ced-HEAD - Date 2026-11-28T15:27:09
+// Code created using PandA - Version: PandA 2026.11 - Revision cda4db2e724df357f749c0c41b12bdc065462ced-HEAD - Date 2026-11-28T16:10:45
 // Bambu executed with: 'bambu' '--top-fname=bicg' '--device-name=nangate45' '--clock-period=10' '--compiler=I386_CLANG16' '--generate-interface=INFER' '-DDATA_T=int8_t' '-DACC_T=int32_t' '-DSIZE_M=64' '-DSIZE_N=64' '-DBAMBU_LANES=8' '--std=c++14' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/include/bambu' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/tier_a/bicg/src' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/tier_a/bicg/vectors/m64_n64' 'bicg.cpp'
 // 
 // Send any bug to: panda-info@polimi.it

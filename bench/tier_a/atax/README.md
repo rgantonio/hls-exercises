@@ -22,12 +22,13 @@ Size m64_n64 (full-range random data), W = 8. Bambu builds the same source; XLS'
 
 ## Results
 
-HCMP1 R7b (28 Nov 2026), 10 ns HLS clock. Vitis's cycles are cosim's (RTL simulation) from `ap_start` to `ap_done`; loop II and iteration latency are csynth's. Bambu's (2026.11) are its testbench's, `tb/atax_tb.sv`: `cycles` from the start pulse to the last output beat, `cycles_done` from the start pulse to `done_port`. Area, timing and energy per point come from snax-forge-experiments' `syn/` (HCMP1 R8).
+HCMP1 R7c (28 Nov 2026), 10 ns HLS clock, from the sources that compute everything every beat and branch only around the per-row reads and writes. Vitis's cycles are cosim's (RTL simulation) from `ap_start` to `ap_done`; loop II and iteration latency are csynth's. Bambu's (2026.11) are its testbench's, `tb/atax_tb.sv`: `cycles` from the start pulse to the last output beat, `cycles_done` from the start pulse to `done_port`. Area, timing and energy per point come from snax-forge-experiments' `syn/` (HCMP1 R8).
 
-| case | W | size | cycles | BEAT trips | loop II | iteration latency | clock estimate (ns) |
-|---|---|---|---|---|---|---|---|
-| opt | 8 | m64_n64 | 523 | 520 | 1 | 2 | 6.16 |
+| case | W | size | cycles | loop | trips | loop II | iteration latency | clock estimate (ns) |
+|---|---|---|---|---|---|---|---|---|
+| opt | 8 | m64_n64 | 526 | `BEAT` | 512 | 1 | 1 | 6.16 |
+| opt | 8 | m64_n64 |  | `DRAIN` | 8 | 1 | 2 | 6.16 |
 
-Loop: `BEAT`. DSP 0, no RAM (`rtl/a/atax/opt_w8/filelist.f` has no `# ram:` line).
+DSP 0, no RAM (`rtl/a/atax/opt_w8/filelist.f` has no `# ram:` line).
 
-- Bambu: 2,079 cycles (`cycles_done` 2,081), about 4 a step: Bambu does not pipeline `BEAT`; the buffer and the bank are registers (no memory module); every output matches, the stall run passes.
+- Bambu: 2,065 cycles (`cycles_done` 2,066), about 4 a step, no loop-pipelining line for either loop: `BEAT` and `DRAIN` are each still more than one basic block. Indexing the completely partitioned buffer and bank by the beat-in-row counter k becomes a switch over k, and its out-of-range default (k ≥ 8, never taken) leaves the loop to the function's return, a branch at each access (the CFG of a Bambu run with `--print-dot`, HCMP1 R7c). Every output matches, the stall run passes.

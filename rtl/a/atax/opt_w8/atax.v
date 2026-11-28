@@ -6,7 +6,7 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="atax_atax,hls_ip_2023_2_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcku5p-ffvb676-2-e,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=6.161000,HLS_SYN_LAT=524,HLS_SYN_TPT=none,HLS_SYN_MEM=0,HLS_SYN_DSP=0,HLS_SYN_FF=3089,HLS_SYN_LUT=13039,HLS_VERSION=2023_2_2}" *)
+(* CORE_GENERATION_INFO="atax_atax,hls_ip_2023_2_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcku5p-ffvb676-2-e,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=6.161000,HLS_SYN_LAT=529,HLS_SYN_TPT=none,HLS_SYN_MEM=0,HLS_SYN_DSP=0,HLS_SYN_FF=3088,HLS_SYN_LUT=22077,HLS_VERSION=2023_2_2}" *)
 
 module atax (
         ap_clk,
@@ -30,9 +30,12 @@ module atax (
         len_ap_vld
 );
 
-parameter    ap_ST_fsm_state1 = 3'd1;
-parameter    ap_ST_fsm_state2 = 3'd2;
-parameter    ap_ST_fsm_state3 = 3'd4;
+parameter    ap_ST_fsm_state1 = 6'd1;
+parameter    ap_ST_fsm_state2 = 6'd2;
+parameter    ap_ST_fsm_state3 = 6'd4;
+parameter    ap_ST_fsm_state4 = 6'd8;
+parameter    ap_ST_fsm_state5 = 6'd16;
+parameter    ap_ST_fsm_state6 = 6'd32;
 
 input   ap_clk;
 input   ap_rst_n;
@@ -61,7 +64,7 @@ reg A_TREADY;
 reg x_TREADY;
 
  reg    ap_rst_n_inv;
-(* fsm_encoding = "none" *) reg   [2:0] ap_CS_fsm;
+(* fsm_encoding = "none" *) reg   [5:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
 reg   [31:0] loop_count_preg;
 reg   [31:0] loop_count_in_sig;
@@ -73,59 +76,165 @@ reg    len_ap_vld_preg;
 reg    len_ap_vld_in_sig;
 reg    loop_count_blk_n;
 reg    len_blk_n;
-wire   [31:0] add_fu_62_p2;
-reg   [31:0] add_reg_86;
+wire   [31:0] empty_fu_173_p2;
+reg   [31:0] empty_reg_367;
 wire    ap_CS_fsm_state2;
-wire   [31:0] empty_fu_67_p2;
-reg   [31:0] empty_reg_91;
-wire    grp_atax_Pipeline_BEAT_fu_48_ap_start;
-wire    grp_atax_Pipeline_BEAT_fu_48_ap_done;
-wire    grp_atax_Pipeline_BEAT_fu_48_ap_idle;
-wire    grp_atax_Pipeline_BEAT_fu_48_ap_ready;
-wire    grp_atax_Pipeline_BEAT_fu_48_y_TREADY;
-wire    grp_atax_Pipeline_BEAT_fu_48_A_TREADY;
-wire    grp_atax_Pipeline_BEAT_fu_48_x_TREADY;
-wire   [255:0] grp_atax_Pipeline_BEAT_fu_48_y_TDATA;
-wire    grp_atax_Pipeline_BEAT_fu_48_y_TVALID;
-reg    grp_atax_Pipeline_BEAT_fu_48_ap_start_reg;
+wire   [0:0] one_row_fu_179_p2;
+reg   [0:0] one_row_reg_372;
+wire    grp_atax_Pipeline_BEAT_fu_120_ap_start;
+wire    grp_atax_Pipeline_BEAT_fu_120_ap_done;
+wire    grp_atax_Pipeline_BEAT_fu_120_ap_idle;
+wire    grp_atax_Pipeline_BEAT_fu_120_ap_ready;
+wire    grp_atax_Pipeline_BEAT_fu_120_A_TREADY;
+wire    grp_atax_Pipeline_BEAT_fu_120_x_TREADY;
+wire   [255:0] grp_atax_Pipeline_BEAT_fu_120_bank_7_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_bank_7_out_ap_vld;
+wire   [255:0] grp_atax_Pipeline_BEAT_fu_120_bank_6_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_bank_6_out_ap_vld;
+wire   [255:0] grp_atax_Pipeline_BEAT_fu_120_bank_5_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_bank_5_out_ap_vld;
+wire   [255:0] grp_atax_Pipeline_BEAT_fu_120_bank_4_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_bank_4_out_ap_vld;
+wire   [255:0] grp_atax_Pipeline_BEAT_fu_120_bank_3_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_bank_3_out_ap_vld;
+wire   [255:0] grp_atax_Pipeline_BEAT_fu_120_bank_2_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_bank_2_out_ap_vld;
+wire   [255:0] grp_atax_Pipeline_BEAT_fu_120_bank_1_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_bank_1_out_ap_vld;
+wire   [255:0] grp_atax_Pipeline_BEAT_fu_120_bank_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_bank_out_ap_vld;
+wire   [63:0] grp_atax_Pipeline_BEAT_fu_120_buf_7_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_buf_7_out_ap_vld;
+wire   [63:0] grp_atax_Pipeline_BEAT_fu_120_buf_6_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_buf_6_out_ap_vld;
+wire   [63:0] grp_atax_Pipeline_BEAT_fu_120_buf_5_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_buf_5_out_ap_vld;
+wire   [63:0] grp_atax_Pipeline_BEAT_fu_120_buf_4_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_buf_4_out_ap_vld;
+wire   [63:0] grp_atax_Pipeline_BEAT_fu_120_buf_3_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_buf_3_out_ap_vld;
+wire   [63:0] grp_atax_Pipeline_BEAT_fu_120_buf_2_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_buf_2_out_ap_vld;
+wire   [63:0] grp_atax_Pipeline_BEAT_fu_120_buf_1_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_buf_1_out_ap_vld;
+wire   [63:0] grp_atax_Pipeline_BEAT_fu_120_buf_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_buf_out_ap_vld;
+wire   [31:0] grp_atax_Pipeline_BEAT_fu_120_tp_out;
+wire    grp_atax_Pipeline_BEAT_fu_120_tp_out_ap_vld;
+wire    grp_atax_Pipeline_DRAIN_fu_148_ap_start;
+wire    grp_atax_Pipeline_DRAIN_fu_148_ap_done;
+wire    grp_atax_Pipeline_DRAIN_fu_148_ap_idle;
+wire    grp_atax_Pipeline_DRAIN_fu_148_ap_ready;
+wire    grp_atax_Pipeline_DRAIN_fu_148_y_TREADY;
+wire   [255:0] grp_atax_Pipeline_DRAIN_fu_148_y_TDATA;
+wire    grp_atax_Pipeline_DRAIN_fu_148_y_TVALID;
+reg    grp_atax_Pipeline_BEAT_fu_120_ap_start_reg;
 wire    ap_CS_fsm_state3;
+reg    grp_atax_Pipeline_DRAIN_fu_148_ap_start_reg;
+wire    ap_CS_fsm_state5;
+wire    ap_CS_fsm_state6;
 reg    ap_block_state1;
-reg   [2:0] ap_NS_fsm;
+reg   [5:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
 wire    ap_ST_fsm_state2_blk;
 reg    ap_ST_fsm_state3_blk;
+wire    ap_ST_fsm_state4_blk;
+wire    ap_ST_fsm_state5_blk;
+reg    ap_ST_fsm_state6_blk;
 wire    ap_ce_reg;
 
 // power-on initialization
 initial begin
-#0 ap_CS_fsm = 3'd1;
+#0 ap_CS_fsm = 6'd1;
 #0 loop_count_preg = 32'd0;
 #0 loop_count_ap_vld_preg = 1'b0;
 #0 len_preg = 32'd0;
 #0 len_ap_vld_preg = 1'b0;
-#0 grp_atax_Pipeline_BEAT_fu_48_ap_start_reg = 1'b0;
+#0 grp_atax_Pipeline_BEAT_fu_120_ap_start_reg = 1'b0;
+#0 grp_atax_Pipeline_DRAIN_fu_148_ap_start_reg = 1'b0;
 end
 
-atax_atax_Pipeline_BEAT grp_atax_Pipeline_BEAT_fu_48(
+atax_atax_Pipeline_BEAT grp_atax_Pipeline_BEAT_fu_120(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .ap_start(grp_atax_Pipeline_BEAT_fu_48_ap_start),
-    .ap_done(grp_atax_Pipeline_BEAT_fu_48_ap_done),
-    .ap_idle(grp_atax_Pipeline_BEAT_fu_48_ap_idle),
-    .ap_ready(grp_atax_Pipeline_BEAT_fu_48_ap_ready),
+    .ap_start(grp_atax_Pipeline_BEAT_fu_120_ap_start),
+    .ap_done(grp_atax_Pipeline_BEAT_fu_120_ap_done),
+    .ap_idle(grp_atax_Pipeline_BEAT_fu_120_ap_idle),
+    .ap_ready(grp_atax_Pipeline_BEAT_fu_120_ap_ready),
     .A_TVALID(A_TVALID),
     .x_TVALID(x_TVALID),
-    .y_TREADY(grp_atax_Pipeline_BEAT_fu_48_y_TREADY),
-    .add(add_reg_86),
-    .len(len_in_sig),
-    .empty(empty_reg_91),
     .loop_count(loop_count_in_sig),
     .A_TDATA(A_TDATA),
-    .A_TREADY(grp_atax_Pipeline_BEAT_fu_48_A_TREADY),
+    .A_TREADY(grp_atax_Pipeline_BEAT_fu_120_A_TREADY),
     .x_TDATA(x_TDATA),
-    .x_TREADY(grp_atax_Pipeline_BEAT_fu_48_x_TREADY),
-    .y_TDATA(grp_atax_Pipeline_BEAT_fu_48_y_TDATA),
-    .y_TVALID(grp_atax_Pipeline_BEAT_fu_48_y_TVALID)
+    .x_TREADY(grp_atax_Pipeline_BEAT_fu_120_x_TREADY),
+    .len(len_in_sig),
+    .empty(empty_reg_367),
+    .bank_7_out(grp_atax_Pipeline_BEAT_fu_120_bank_7_out),
+    .bank_7_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_bank_7_out_ap_vld),
+    .bank_6_out(grp_atax_Pipeline_BEAT_fu_120_bank_6_out),
+    .bank_6_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_bank_6_out_ap_vld),
+    .bank_5_out(grp_atax_Pipeline_BEAT_fu_120_bank_5_out),
+    .bank_5_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_bank_5_out_ap_vld),
+    .bank_4_out(grp_atax_Pipeline_BEAT_fu_120_bank_4_out),
+    .bank_4_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_bank_4_out_ap_vld),
+    .bank_3_out(grp_atax_Pipeline_BEAT_fu_120_bank_3_out),
+    .bank_3_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_bank_3_out_ap_vld),
+    .bank_2_out(grp_atax_Pipeline_BEAT_fu_120_bank_2_out),
+    .bank_2_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_bank_2_out_ap_vld),
+    .bank_1_out(grp_atax_Pipeline_BEAT_fu_120_bank_1_out),
+    .bank_1_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_bank_1_out_ap_vld),
+    .bank_out(grp_atax_Pipeline_BEAT_fu_120_bank_out),
+    .bank_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_bank_out_ap_vld),
+    .buf_7_out(grp_atax_Pipeline_BEAT_fu_120_buf_7_out),
+    .buf_7_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_buf_7_out_ap_vld),
+    .buf_6_out(grp_atax_Pipeline_BEAT_fu_120_buf_6_out),
+    .buf_6_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_buf_6_out_ap_vld),
+    .buf_5_out(grp_atax_Pipeline_BEAT_fu_120_buf_5_out),
+    .buf_5_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_buf_5_out_ap_vld),
+    .buf_4_out(grp_atax_Pipeline_BEAT_fu_120_buf_4_out),
+    .buf_4_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_buf_4_out_ap_vld),
+    .buf_3_out(grp_atax_Pipeline_BEAT_fu_120_buf_3_out),
+    .buf_3_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_buf_3_out_ap_vld),
+    .buf_2_out(grp_atax_Pipeline_BEAT_fu_120_buf_2_out),
+    .buf_2_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_buf_2_out_ap_vld),
+    .buf_1_out(grp_atax_Pipeline_BEAT_fu_120_buf_1_out),
+    .buf_1_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_buf_1_out_ap_vld),
+    .buf_out(grp_atax_Pipeline_BEAT_fu_120_buf_out),
+    .buf_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_buf_out_ap_vld),
+    .tp_out(grp_atax_Pipeline_BEAT_fu_120_tp_out),
+    .tp_out_ap_vld(grp_atax_Pipeline_BEAT_fu_120_tp_out_ap_vld)
+);
+
+atax_atax_Pipeline_DRAIN grp_atax_Pipeline_DRAIN_fu_148(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(grp_atax_Pipeline_DRAIN_fu_148_ap_start),
+    .ap_done(grp_atax_Pipeline_DRAIN_fu_148_ap_done),
+    .ap_idle(grp_atax_Pipeline_DRAIN_fu_148_ap_idle),
+    .ap_ready(grp_atax_Pipeline_DRAIN_fu_148_ap_ready),
+    .y_TREADY(grp_atax_Pipeline_DRAIN_fu_148_y_TREADY),
+    .len(len_in_sig),
+    .buf_reload(grp_atax_Pipeline_BEAT_fu_120_buf_out),
+    .buf_1_reload(grp_atax_Pipeline_BEAT_fu_120_buf_1_out),
+    .buf_2_reload(grp_atax_Pipeline_BEAT_fu_120_buf_2_out),
+    .buf_3_reload(grp_atax_Pipeline_BEAT_fu_120_buf_3_out),
+    .buf_4_reload(grp_atax_Pipeline_BEAT_fu_120_buf_4_out),
+    .buf_5_reload(grp_atax_Pipeline_BEAT_fu_120_buf_5_out),
+    .buf_6_reload(grp_atax_Pipeline_BEAT_fu_120_buf_6_out),
+    .buf_7_reload(grp_atax_Pipeline_BEAT_fu_120_buf_7_out),
+    .bank_reload(grp_atax_Pipeline_BEAT_fu_120_bank_out),
+    .bank_1_reload(grp_atax_Pipeline_BEAT_fu_120_bank_1_out),
+    .bank_2_reload(grp_atax_Pipeline_BEAT_fu_120_bank_2_out),
+    .bank_3_reload(grp_atax_Pipeline_BEAT_fu_120_bank_3_out),
+    .bank_4_reload(grp_atax_Pipeline_BEAT_fu_120_bank_4_out),
+    .bank_5_reload(grp_atax_Pipeline_BEAT_fu_120_bank_5_out),
+    .bank_6_reload(grp_atax_Pipeline_BEAT_fu_120_bank_6_out),
+    .bank_7_reload(grp_atax_Pipeline_BEAT_fu_120_bank_7_out),
+    .tp_reload(grp_atax_Pipeline_BEAT_fu_120_tp_out),
+    .one_row(one_row_reg_372),
+    .y_TDATA(grp_atax_Pipeline_DRAIN_fu_148_y_TDATA),
+    .y_TVALID(grp_atax_Pipeline_DRAIN_fu_148_y_TVALID)
 );
 
 always @ (posedge ap_clk) begin
@@ -138,12 +247,24 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst_n_inv == 1'b1) begin
-        grp_atax_Pipeline_BEAT_fu_48_ap_start_reg <= 1'b0;
+        grp_atax_Pipeline_BEAT_fu_120_ap_start_reg <= 1'b0;
     end else begin
         if ((1'b1 == ap_CS_fsm_state2)) begin
-            grp_atax_Pipeline_BEAT_fu_48_ap_start_reg <= 1'b1;
-        end else if ((grp_atax_Pipeline_BEAT_fu_48_ap_ready == 1'b1)) begin
-            grp_atax_Pipeline_BEAT_fu_48_ap_start_reg <= 1'b0;
+            grp_atax_Pipeline_BEAT_fu_120_ap_start_reg <= 1'b1;
+        end else if ((grp_atax_Pipeline_BEAT_fu_120_ap_ready == 1'b1)) begin
+            grp_atax_Pipeline_BEAT_fu_120_ap_start_reg <= 1'b0;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (ap_rst_n_inv == 1'b1) begin
+        grp_atax_Pipeline_DRAIN_fu_148_ap_start_reg <= 1'b0;
+    end else begin
+        if ((1'b1 == ap_CS_fsm_state5)) begin
+            grp_atax_Pipeline_DRAIN_fu_148_ap_start_reg <= 1'b1;
+        end else if ((grp_atax_Pipeline_DRAIN_fu_148_ap_ready == 1'b1)) begin
+            grp_atax_Pipeline_DRAIN_fu_148_ap_start_reg <= 1'b0;
         end
     end
 end
@@ -152,7 +273,7 @@ always @ (posedge ap_clk) begin
     if (ap_rst_n_inv == 1'b1) begin
         len_ap_vld_preg <= 1'b0;
     end else begin
-        if (((grp_atax_Pipeline_BEAT_fu_48_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        if (((1'b1 == ap_CS_fsm_state6) & (grp_atax_Pipeline_DRAIN_fu_148_ap_done == 1'b1))) begin
             len_ap_vld_preg <= 1'b0;
         end else if ((~((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b0)) & (len_ap_vld == 1'b1))) begin
             len_ap_vld_preg <= len_ap_vld;
@@ -174,7 +295,7 @@ always @ (posedge ap_clk) begin
     if (ap_rst_n_inv == 1'b1) begin
         loop_count_ap_vld_preg <= 1'b0;
     end else begin
-        if (((grp_atax_Pipeline_BEAT_fu_48_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        if (((1'b1 == ap_CS_fsm_state6) & (grp_atax_Pipeline_DRAIN_fu_148_ap_done == 1'b1))) begin
             loop_count_ap_vld_preg <= 1'b0;
         end else if ((~((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b0)) & (loop_count_ap_vld == 1'b1))) begin
             loop_count_ap_vld_preg <= loop_count_ap_vld;
@@ -194,14 +315,14 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
-        add_reg_86 <= add_fu_62_p2;
-        empty_reg_91[31 : 1] <= empty_fu_67_p2[31 : 1];
+        empty_reg_367[31 : 1] <= empty_fu_173_p2[31 : 1];
+        one_row_reg_372 <= one_row_fu_179_p2;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        A_TREADY = grp_atax_Pipeline_BEAT_fu_48_A_TREADY;
+        A_TREADY = grp_atax_Pipeline_BEAT_fu_120_A_TREADY;
     end else begin
         A_TREADY = 1'b0;
     end
@@ -218,15 +339,27 @@ end
 assign ap_ST_fsm_state2_blk = 1'b0;
 
 always @ (*) begin
-    if ((grp_atax_Pipeline_BEAT_fu_48_ap_done == 1'b0)) begin
+    if ((grp_atax_Pipeline_BEAT_fu_120_ap_done == 1'b0)) begin
         ap_ST_fsm_state3_blk = 1'b1;
     end else begin
         ap_ST_fsm_state3_blk = 1'b0;
     end
 end
 
+assign ap_ST_fsm_state4_blk = 1'b0;
+
+assign ap_ST_fsm_state5_blk = 1'b0;
+
 always @ (*) begin
-    if (((grp_atax_Pipeline_BEAT_fu_48_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+    if ((grp_atax_Pipeline_DRAIN_fu_148_ap_done == 1'b0)) begin
+        ap_ST_fsm_state6_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state6_blk = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b1 == ap_CS_fsm_state6) & (grp_atax_Pipeline_DRAIN_fu_148_ap_done == 1'b1))) begin
         ap_done = 1'b1;
     end else begin
         ap_done = 1'b0;
@@ -242,7 +375,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((grp_atax_Pipeline_BEAT_fu_48_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+    if (((1'b1 == ap_CS_fsm_state6) & (grp_atax_Pipeline_DRAIN_fu_148_ap_done == 1'b1))) begin
         ap_ready = 1'b1;
     end else begin
         ap_ready = 1'b0;
@@ -299,7 +432,7 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        x_TREADY = grp_atax_Pipeline_BEAT_fu_48_x_TREADY;
+        x_TREADY = grp_atax_Pipeline_BEAT_fu_120_x_TREADY;
     end else begin
         x_TREADY = 1'b0;
     end
@@ -308,7 +441,7 @@ end
 always @ (*) begin
     case (ap_CS_fsm)
         ap_ST_fsm_state1 : begin
-            if (((1'b1 == ap_CS_fsm_state1) & (1'b0 == ap_block_state1))) begin
+            if (((1'b0 == ap_block_state1) & (1'b1 == ap_CS_fsm_state1))) begin
                 ap_NS_fsm = ap_ST_fsm_state2;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state1;
@@ -318,10 +451,23 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state3;
         end
         ap_ST_fsm_state3 : begin
-            if (((grp_atax_Pipeline_BEAT_fu_48_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-                ap_NS_fsm = ap_ST_fsm_state1;
+            if (((grp_atax_Pipeline_BEAT_fu_120_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+                ap_NS_fsm = ap_ST_fsm_state4;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state3;
+            end
+        end
+        ap_ST_fsm_state4 : begin
+            ap_NS_fsm = ap_ST_fsm_state5;
+        end
+        ap_ST_fsm_state5 : begin
+            ap_NS_fsm = ap_ST_fsm_state6;
+        end
+        ap_ST_fsm_state6 : begin
+            if (((1'b1 == ap_CS_fsm_state6) & (grp_atax_Pipeline_DRAIN_fu_148_ap_done == 1'b1))) begin
+                ap_NS_fsm = ap_ST_fsm_state1;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state6;
             end
         end
         default : begin
@@ -330,13 +476,15 @@ always @ (*) begin
     endcase
 end
 
-assign add_fu_62_p2 = (len_in_sig + loop_count_in_sig);
-
 assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
 
 assign ap_CS_fsm_state2 = ap_CS_fsm[32'd1];
 
 assign ap_CS_fsm_state3 = ap_CS_fsm[32'd2];
+
+assign ap_CS_fsm_state5 = ap_CS_fsm[32'd4];
+
+assign ap_CS_fsm_state6 = ap_CS_fsm[32'd5];
 
 always @ (*) begin
     ap_block_state1 = ((len_ap_vld_in_sig == 1'b0) | (loop_count_ap_vld_in_sig == 1'b0) | (ap_start == 1'b0));
@@ -346,18 +494,22 @@ always @ (*) begin
     ap_rst_n_inv = ~ap_rst_n;
 end
 
-assign empty_fu_67_p2 = len_in_sig << 32'd1;
+assign empty_fu_173_p2 = len_in_sig << 32'd1;
 
-assign grp_atax_Pipeline_BEAT_fu_48_ap_start = grp_atax_Pipeline_BEAT_fu_48_ap_start_reg;
+assign grp_atax_Pipeline_BEAT_fu_120_ap_start = grp_atax_Pipeline_BEAT_fu_120_ap_start_reg;
 
-assign grp_atax_Pipeline_BEAT_fu_48_y_TREADY = (y_TREADY & ap_CS_fsm_state3);
+assign grp_atax_Pipeline_DRAIN_fu_148_ap_start = grp_atax_Pipeline_DRAIN_fu_148_ap_start_reg;
 
-assign y_TDATA = grp_atax_Pipeline_BEAT_fu_48_y_TDATA;
+assign grp_atax_Pipeline_DRAIN_fu_148_y_TREADY = (y_TREADY & ap_CS_fsm_state6);
 
-assign y_TVALID = grp_atax_Pipeline_BEAT_fu_48_y_TVALID;
+assign one_row_fu_179_p2 = ((loop_count_in_sig > len_in_sig) ? 1'b1 : 1'b0);
+
+assign y_TDATA = grp_atax_Pipeline_DRAIN_fu_148_y_TDATA;
+
+assign y_TVALID = grp_atax_Pipeline_DRAIN_fu_148_y_TVALID;
 
 always @ (posedge ap_clk) begin
-    empty_reg_91[0] <= 1'b0;
+    empty_reg_367[0] <= 1'b0;
 end
 
 endmodule //atax

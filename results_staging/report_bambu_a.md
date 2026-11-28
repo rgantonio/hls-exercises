@@ -6,11 +6,11 @@ Written by `bench/bambu.py` from `results_staging/bambu_cycles.csv`. Case `bambu
 
 | size | W = 8 |
 |---|---|
-| m64_n64 | 2079 (4.06) |
+| m64_n64 | 2065 (4.03) |
 
 | W | FSM states | loop pipelining | cycles_done (m64_n64) | latency (m64_n64) | portable |
 |---|---|---|---|---|---|
-| 8 | 9 | - | 2081 | 2050 | yes |
+| 8 | 12 | - | 2066 | 2050 | yes |
 
 ## bicg
 
@@ -36,8 +36,8 @@ Written by `bench/bambu.py` from `results_staging/bambu_cycles.csv`. Case `bambu
 
 | size | W = 8 |
 |---|---|
-| m64_n64 | failed: compile |
+| m64_n64 | 3072 (6.00) |
 
 | W | FSM states | loop pipelining | cycles_done (m64_n64) | latency (m64_n64) | portable |
 |---|---|---|---|---|---|
-| 8 | - | - | - | - | - |
+| 8 | 12 | - | 3073 | 46 | yes |

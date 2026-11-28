@@ -3,6 +3,7 @@
 # parks such a point until a RAM macro replaces it.
 # top: atax
 atax_atax_Pipeline_BEAT.v
+atax_atax_Pipeline_DRAIN.v
 atax_flow_control_loop_pipe_sequential_init.v
 atax_mul_32s_8s_32_1_1.v
 atax_mul_8s_8s_16_1_1.v

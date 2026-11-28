@@ -1,6 +1,6 @@
 // 
 // Politecnico di Milano
-// Code created using PandA - Version: PandA 2026.11 - Revision cda4db2e724df357f749c0c41b12bdc065462ced-HEAD - Date 2026-11-28T15:27:09
+// Code created using PandA - Version: PandA 2026.11 - Revision cda4db2e724df357f749c0c41b12bdc065462ced-HEAD - Date 2026-11-28T16:10:54
 // Bambu executed with: 'bambu' '--top-fname=atax' '--device-name=nangate45' '--clock-period=10' '--compiler=I386_CLANG16' '--generate-interface=INFER' '-DDATA_T=int8_t' '-DACC_T=int32_t' '-DSIZE_M=64' '-DSIZE_N=64' '-DBAMBU_LANES=8' '--std=c++14' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/include/bambu' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/tier_a/atax/src' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/tier_a/atax/vectors/m64_n64' 'atax.cpp'
 // 
 // Send any bug to: panda-info@polimi.it
@@ -87,34 +87,6 @@ endmodule
 // Copyright (C) 2004-2026 Politecnico di Milano
 // Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
 // License: MIT
-`ifndef _UUdata_converter_FU_DEFINED
-`define _UUdata_converter_FU_DEFINED
-`timescale 1ns / 1ps
-module UUdata_converter_FU(in1,
-  out1);
-  parameter BITSIZE_in1=1,
-    BITSIZE_out1=1;
-  // IN
-  input [BITSIZE_in1-1:0] in1;
-  // OUT
-  output [BITSIZE_out1-1:0] out1;
-  generate
-  if (BITSIZE_out1 <= BITSIZE_in1)
-  begin
-    assign out1 = in1[BITSIZE_out1-1:0];
-  end
-  else
-  begin
-    assign out1 = {{(BITSIZE_out1-BITSIZE_in1){1'b0}},in1};
-  end
-  endgenerate
-endmodule
-`endif
-
-// This component is part of the PANDA/BAMBU IP LIBRARY
-// Copyright (C) 2004-2026 Politecnico di Milano
-// Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
-// License: MIT
 `ifndef _UIdata_converter_FU_DEFINED
 `define _UIdata_converter_FU_DEFINED
 `timescale 1ns / 1ps
@@ -183,6 +155,34 @@ module multi_read_cond_FU(in1,
   // OUT
   output [BITSIZE_out1-1:0] out1;
   assign out1 = in1;
+endmodule
+`endif
+
+// This component is part of the PANDA/BAMBU IP LIBRARY
+// Copyright (C) 2004-2026 Politecnico di Milano
+// Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
+// License: MIT
+`ifndef _UUdata_converter_FU_DEFINED
+`define _UUdata_converter_FU_DEFINED
+`timescale 1ns / 1ps
+module UUdata_converter_FU(in1,
+  out1);
+  parameter BITSIZE_in1=1,
+    BITSIZE_out1=1;
+  // IN
+  input [BITSIZE_in1-1:0] in1;
+  // OUT
+  output [BITSIZE_out1-1:0] out1;
+  generate
+  if (BITSIZE_out1 <= BITSIZE_in1)
+  begin
+    assign out1 = in1[BITSIZE_out1-1:0];
+  end
+  else
+  begin
+    assign out1 = {{(BITSIZE_out1-BITSIZE_in1){1'b0}},in1};
+  end
+  endgenerate
 endmodule
 `endif
 
@@ -362,28 +362,6 @@ endmodule
 // Copyright (C) 2004-2026 Politecnico di Milano
 // Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
 // License: MIT
-`ifndef _ui_and_node_FU_DEFINED
-`define _ui_and_node_FU_DEFINED
-`timescale 1ns / 1ps
-module ui_and_node_FU(in1,
-  in2,
-  out1);
-  parameter BITSIZE_in1=1,
-    BITSIZE_in2=1,
-    BITSIZE_out1=1;
-  // IN
-  input [BITSIZE_in1-1:0] in1;
-  input [BITSIZE_in2-1:0] in2;
-  // OUT
-  output [BITSIZE_out1-1:0] out1;
-  assign out1 = in1 & in2;
-endmodule
-`endif
-
-// This component is part of the PANDA/BAMBU IP LIBRARY
-// Copyright (C) 2004-2026 Politecnico di Milano
-// Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
-// License: MIT
 `ifndef _ui_eq_node_FU_DEFINED
 `define _ui_eq_node_FU_DEFINED
 `timescale 1ns / 1ps
@@ -426,6 +404,28 @@ module ui_gep_node_FU(in1,
   assign in1_tmp = in1;
   assign in2_tmp = in2;generate if (BITSIZE_out1 > LSB_PARAMETER) assign out1[BITSIZE_out1-1:LSB_PARAMETER] = (in1_tmp[BITSIZE_out1-1:LSB_PARAMETER] + in2_tmp[BITSIZE_out1-1:LSB_PARAMETER]); else assign out1 = 0; endgenerate
   generate if (LSB_PARAMETER != 0 && BITSIZE_out1 > LSB_PARAMETER) assign out1[LSB_PARAMETER-1:0] = 0; endgenerate
+endmodule
+`endif
+
+// This component is part of the PANDA/BAMBU IP LIBRARY
+// Copyright (C) 2004-2026 Politecnico di Milano
+// Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
+// License: MIT
+`ifndef _ui_gt_node_FU_DEFINED
+`define _ui_gt_node_FU_DEFINED
+`timescale 1ns / 1ps
+module ui_gt_node_FU(in1,
+  in2,
+  out1);
+  parameter BITSIZE_in1=1,
+    BITSIZE_in2=1,
+    BITSIZE_out1=1;
+  // IN
+  input [BITSIZE_in1-1:0] in1;
+  input [BITSIZE_in2-1:0] in2;
+  // OUT
+  output [BITSIZE_out1-1:0] out1;
+  assign out1 = in1 > in2;
 endmodule
 `endif
 
@@ -507,25 +507,6 @@ module ui_mul_node_FU(clock,
     end
   endgenerate
 
-endmodule
-`endif
-
-// This component is part of the PANDA/BAMBU IP LIBRARY
-// Copyright (C) 2004-2026 Politecnico di Milano
-// Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
-// License: MIT
-`ifndef _ui_not_node_FU_DEFINED
-`define _ui_not_node_FU_DEFINED
-`timescale 1ns / 1ps
-module ui_not_node_FU(in1,
-  out1);
-  parameter BITSIZE_in1=1,
-    BITSIZE_out1=1;
-  // IN
-  input [BITSIZE_in1-1:0] in1;
-  // OUT
-  output [BITSIZE_out1-1:0] out1;
-  assign out1 = ~in1;
 endmodule
 `endif
 

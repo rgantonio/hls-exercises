@@ -22,12 +22,12 @@ Size m64_n64 (full-range random data), W = 8. Bambu builds the same source; XLS'
 
 ## Results
 
-HCMP1 R7b (28 Nov 2026), 10 ns HLS clock. Vitis's cycles are cosim's (RTL simulation) from `ap_start` to `ap_done`; loop II and iteration latency are csynth's. Bambu's (2026.11) are its testbench's, `tb/mvt_tb.sv`: `cycles` from the start pulse to the last output beat, `cycles_done` from the start pulse to `done_port`. Area, timing and energy per point come from snax-forge-experiments' `syn/` (HCMP1 R8).
+HCMP1 R7c (28 Nov 2026), 10 ns HLS clock, from the sources that compute everything every beat and branch only around the per-row reads and writes. Vitis's cycles are cosim's (RTL simulation) from `ap_start` to `ap_done`; loop II and iteration latency are csynth's. Bambu's (2026.11) are its testbench's, `tb/mvt_tb.sv`: `cycles` from the start pulse to the last output beat, `cycles_done` from the start pulse to `done_port`. Area, timing and energy per point come from snax-forge-experiments' `syn/` (HCMP1 R8).
 
-| case | W | size | cycles | BEAT trips | loop II | iteration latency | clock estimate (ns) |
-|---|---|---|---|---|---|---|---|
-| opt | 8 | m64_n64 | 514 | 512 | 1 | 2 | 5.44 |
+| case | W | size | cycles | loop | trips | loop II | iteration latency | clock estimate (ns) |
+|---|---|---|---|---|---|---|---|---|
+| opt | 8 | m64_n64 | 514 | `BEAT` | 512 | 1 | 2 | 5.85 |
 
-Loop: `BEAT`. DSP 0, no RAM (`rtl/a/mvt/opt_w8/filelist.f` has no `# ram:` line).
+DSP 0, no RAM (`rtl/a/mvt/opt_w8/filelist.f` has no `# ram:` line).
 
-- Bambu: no RTL. Its front end stops in customSROA on the complete partition of an 8-element `ac_int` array (`fatal error: error in backend: Unsupported use of an array-partitioned object`), the row `failed: compile` in hls-exercises' `results_staging/bambu_cycles.csv`.
+- Bambu: 3,072 cycles (`cycles_done` 3,073), 6 a beat, no loop-pipelining line: the loop is still more than one basic block: indexing the completely partitioned bank by the beat-in-row counter k becomes a switch over k, and its out-of-range default (k ≥ 8, never taken) leaves the loop to the function's return, a branch at each access (the CFG of a Bambu run with `--print-dot`, HCMP1 R7c). The per-row reads are predicated, not what splits it. Every output matches, the stall run passes.
