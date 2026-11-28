@@ -4,6 +4,8 @@ This repo started as self-learning exercises (`exercises/`, see its README). The
 
 **Since HSYN1 (5 Nov 2026, snax-forge-experiments X38):** every HLS tool schedules at a 10 ns HLS clock, the sweep stops at W = 16 (at most 16 64-bit channels per stream), and Vitis's `unopt` case is retired, so the Vitis cases are `opt` and `dace`. The 3.33 ns points, `unopt` and W = 32 are in git history up to cbc2541. HSYN1 R0 confirmed that BAM3's source change (`= 0` on the output beat) leaves Vitis's `opt` Verilog unchanged.
 
+**Since HCMP1 (28 Nov 2026, snax-forge-experiments X118):** the paper's comparison (E7) runs at forge's `i8` preset, int8 in and int32 products, sums and outputs (`dtype` and `acc_dtype` in `params.json`), at W = 8 only, 4096 elements a stream or 64 × 64, inputs uniform over each type. Three levels: the basic blocks (vecadd, vecmul, relu, axpy, vsum), dot and matvec's column form, and tier A (section 7), each in Vitis `opt`, Bambu and XLS; `dace` stays in the repo but leaves the comparison. Every tool's cycles are counted the same way, from the first input beat accepted to the last output beat, by snax-forge-experiments' test bench. Operands used again are streamed again in forge's order, and a block holds no more storage than forge's engine does. Kernels not yet moved keep their int64 setup until their round.
+
 This file is the plan and the conventions. `README.md` has the commands.
 
 Tool: Vitis HLS 2023.2.2 (`notes/env.md`). DaCe: 1.0.2, the version snax-forge pins.
@@ -352,6 +354,8 @@ The first runs had the size fixed at compile time, so every size was its own har
 
 
 ### Tier A — `atax`, `bicg`, `mvt`, `gesummv`
+
+In the comparison from HCMP1 on, at `i8` and 64 × 64 (X118); the sizes below are the earlier proposal.
 
 | Kernel | Sizes | What `opt` needs |
 |---|---|---|
