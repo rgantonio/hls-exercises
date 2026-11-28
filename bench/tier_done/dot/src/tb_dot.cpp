@@ -19,7 +19,7 @@
 #define STR(x) STR2(x)
 
 static vec_t A[NB], B[NB];
-static data_t out[NOUT];
+static acc_t out[NOUT];
 
 int main() {
     for (int b = 0; b < NB; b++)

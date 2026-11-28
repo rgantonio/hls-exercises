@@ -17,7 +17,8 @@
 #define STR2(x) #x
 #define STR(x) STR2(x)
 
-static vec_t A[NB], B[NB];
+static vec_t A[NB];
+static vacc_t B[NB];
 
 int main() {
     for (int b = 0; b < NB; b++)

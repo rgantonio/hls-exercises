@@ -22,7 +22,8 @@ static_assert(N % W == 0, "the elements must be a multiple of W");
 // snax-forge kernels/elementwise/relu.py:  B[:] = np.maximum(A, 0)
 // A compare-and-select per lane. Every array is one axis port of W-lane beats.
 // loop_count: beats in the run (N / W), forge's loopCount.
-void relu(const vec_t A[NB], vec_t B[NB], cfg_t loop_count);
+// B's lanes are acc_t, the outputs' type (lanes.h).
+void relu(const vec_t A[NB], vacc_t B[NB], cfg_t loop_count);
 
 // Case 3 top, generated into dace/w<W>/relu_dace.cpp by bench/gen/gen_dace.py.
 void relu_dace(const vec_t A[NB], vec_t B[NB], cfg_t loop_count);

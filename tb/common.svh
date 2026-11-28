@@ -49,6 +49,7 @@ endmodule
 // One input stream: NELEM elements from FILE, W per beat, repeated for every task.
 module beat_src #(
     parameter int W = 1,
+    parameter int EW = 64,   // bits a lane; the .hex files hold 64-bit elements, the low EW bits are sent
     parameter int NELEM = 1,
     parameter FILE = "IN_A.hex",
     parameter int TASKS = 1,
@@ -58,7 +59,7 @@ module beat_src #(
     input  logic            clk,
     input  logic            rst,
     input  int              cycle,
-    output logic [64*W-1:0] data,
+    output logic [EW*W-1:0] data,
     output logic            valid,
     input  logic            ready,
     output int              sent,
@@ -68,9 +69,9 @@ module beat_src #(
   logic [63:0] mem [0:NELEM-1];
   integer seed;
 
-  function automatic logic [64*W-1:0] pack(input int k);  // beat k of a task
-    logic [64*W-1:0] v;
-    for (int l = 0; l < W; l++) v[64*l +: 64] = mem[k * W + l];
+  function automatic logic [EW*W-1:0] pack(input int k);  // beat k of a task
+    logic [EW*W-1:0] v;
+    for (int l = 0; l < W; l++) v[EW*l +: EW] = mem[k * W + l][EW-1:0];
     return v;
   endfunction
 
@@ -99,6 +100,7 @@ endmodule
 // One output stream: NELEM expected elements in FILE, W per beat, the same for every task.
 module beat_chk #(
     parameter int W = 1,
+    parameter int EW = 64,   // bits a lane; the low EW bits of each 64-bit expected element are compared
     parameter int NELEM = 1,
     parameter FILE = "EXP_C.hex",
     parameter NAME = "C",
@@ -108,7 +110,7 @@ module beat_chk #(
     input  logic            clk,
     input  logic            rst,
     input  int              cycle,
-    input  logic [64*W-1:0] data,
+    input  logic [EW*W-1:0] data,
     input  logic            valid,
     output logic            ready,
     output int              got,
@@ -135,10 +137,10 @@ module beat_chk #(
       ready <= STALL == 0 || ($random(seed) & 3) != 0;
       if (valid && ready) begin
         for (int l = 0; l < W; l++)
-          if (data[64*l +: 64] !== mem[(got % NB) * W + l]) begin
+          if (data[EW*l +: EW] !== mem[(got % NB) * W + l][EW-1:0]) begin
             if (bad < 3)
               $display("  %0s[%0d]: got %0d expected %0d", NAME, (got % NB) * W + l,
-                       $signed(data[64*l +: 64]), $signed(mem[(got % NB) * W + l]));
+                       $signed(data[EW*l +: EW]), $signed(mem[(got % NB) * W + l][EW-1:0]));
             bad = bad + 1;
           end
         got <= got + 1;

@@ -63,13 +63,14 @@ CLOCK_NS = 10
 DEVICE = "nangate45"
 TIMEOUT_S = 15 * 60
 CTYPES = {"int64": "int64_t", "int32": "int32_t", "int16": "int16_t", "int8": "int8_t"}
+BITS = {"int64": 64, "int32": 32, "int16": 16, "int8": 8}
 
 COLUMNS = ["tier", "kernel", "case", "size", "W", "clock_ns", "tool", "config", "status", "fail_reason",
            "cycles", "cycles_done", "beats", "overhead", "latency", "stall_run", "portable", "fsm_states", "loop_ii",
            "device", "bambu_version", "rtl", "git", "date"]
 KEY = ["tier", "kernel", "case", "size", "W", "clock_ns"]
 CSV = RESULTS / "bambu_cycles.csv"
-ARRAY = re.compile(r"static\s+const\s+data_t\s+(\w+)((?:\[\d+\])+)\s*=\s*\{(.*?)\};", re.S)
+ARRAY = re.compile(r"static\s+const\s+\w+\s+(\w+)((?:\[\d+\])+)\s*=\s*\{(.*?)\};", re.S)
 TB_LINE = re.compile(r"^(PASS|FAIL) (\S+) .*$", re.M)
 ERR_LINE = re.compile(r"error|fail|fatal|cannot|invalid", re.I)
 # Verilog that ties the RTL to a vendor or to SystemVerilog-only tools.
@@ -364,6 +365,8 @@ def sim_defines(kdir: Path, params: dict, w: int, size: dict, stall: int) -> dic
     n = elems(size)
     nout = next(len(v) for name, v in arrays.items() if name.startswith("EXP_"))
     d = {"W": w, "N": n, "NOUT": nout, "STALL": stall, "MAXCYC": 50 * (n + nout) + 1000}
+    dtype = params.get("dtype", "int64")
+    d.update({"EI": BITS[dtype], "EO": BITS[params.get("acc_dtype", dtype)]})  # bits a lane in and out
     d.update({k.upper(): v for k, v in pins(kdir, params, size, w).items()})
     return d
 

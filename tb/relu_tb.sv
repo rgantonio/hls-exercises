@@ -1,7 +1,7 @@
-// tb/relu_tb.sv: testbench for a Bambu relu point (B = max(A, 0), int64, W lanes per beat).
+// tb/relu_tb.sv: testbench for a Bambu relu point (B = max(A, 0), W lanes per beat: EI bits a lane in, EO out).
 // From dslx-exercises' tb/relu_tb.sv (tb/SOURCE), with bambu_ctl (tb/bambu.svh) in place
 // of the cfg channel; the run-time pins are constants held for the whole run.
-// Compile-time defines (bench/bambu.py sets them): DUT (the top module, Bambu's mangled C++ name), W, N (elements per array), LOOP_COUNT (beats per task, N / W), STALL (0: cycle run, 1: stall run), MAXCYC (watchdog).
+// Compile-time defines (bench/bambu.py sets them): DUT (the top module, Bambu's mangled C++ name), W, EI and EO (bits a lane in and out, 64 if unset), N (elements per array), LOOP_COUNT (beats per task, N / W), STALL (0: cycle run, 1: stall run), MAXCYC (watchdog).
 // The vector files IN_A.hex and EXP_B.hex are in the simulation folder.
 // Prints one line: PASS|FAIL relu N=.. W=.. stall=.. cycles=.. cycles_done=.. latency=..
 //   cycles:      last output beat minus the start pulse
@@ -11,6 +11,12 @@
 
 `ifndef W
 `define W 4
+`endif
+`ifndef EI
+`define EI 64
+`endif
+`ifndef EO
+`define EO 64
 `endif
 `ifndef N
 `define N 64
@@ -27,6 +33,8 @@
 
 module tb;
   localparam int W = `W;
+  localparam int EI = `EI;  // bits an input lane
+  localparam int EO = `EO;  // bits an output lane
   localparam int N = `N;
   localparam int STALL = `STALL;
   localparam int TASKS = STALL ? 2 : 1;
@@ -37,17 +45,17 @@ module tb;
   always @(posedge clk) cycle <= cycle + 1;
 
   logic start, done;
-  logic [64*W-1:0] a_d;
-  logic [64*W-1:0] r_d;
+  logic [EI*W-1:0] a_d;
+  logic [EO*W-1:0] r_d;
   logic a_v, a_r, r_v, r_r;
   int st_n, dn_n, st_t0, dn_t0, a_n, a_t0, r_n, r_bad, r_t0, r_t1;
 
   bambu_ctl #(.TASKS(TASKS)) u_ctl (
       .clk(clk), .rst(rst), .cycle(cycle), .start(start), .done(done),
       .started(st_n), .finished(dn_n), .t_first(st_t0), .t_done_first(dn_t0));
-  beat_src #(.W(W), .NELEM(N), .FILE("IN_A.hex"), .TASKS(TASKS), .STALL(STALL), .SEED(11)) u_a (
+  beat_src #(.W(W), .EW(EI), .NELEM(N), .FILE("IN_A.hex"), .TASKS(TASKS), .STALL(STALL), .SEED(11)) u_a (
       .clk(clk), .rst(rst), .cycle(cycle), .data(a_d), .valid(a_v), .ready(a_r), .sent(a_n), .t_first(a_t0));
-  beat_chk #(.W(W), .NELEM(N), .FILE("EXP_B.hex"), .NAME("B"), .STALL(STALL), .SEED(37)) u_r (
+  beat_chk #(.W(W), .EW(EO), .NELEM(N), .FILE("EXP_B.hex"), .NAME("B"), .STALL(STALL), .SEED(37)) u_r (
       .clk(clk), .rst(rst), .cycle(cycle), .data(r_d), .valid(r_v), .ready(r_r),
       .got(r_n), .bad(r_bad), .t_first(r_t0), .t_last(r_t1));
 

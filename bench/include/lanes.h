@@ -22,7 +22,17 @@
 #error "W must be set with -DW=<lanes> (bench.py does this)"
 #endif
 
-typedef dace::vec<data_t, W> vec_t;
+typedef dace::vec<data_t, W> vec_t;  // one input beat
+
+// The type outputs and operations run at: params.json's acc_dtype (bench.py's -DACC_T), else
+// data_t. At forge's narrow presets the inputs are narrower than the outputs: i8 is int8 in,
+// int32 products, sums and outputs (snax-forge D113, D173), so an output beat is vacc_t.
+#ifdef ACC_T
+typedef ACC_T acc_t;
+#else
+typedef data_t acc_t;
+#endif
+typedef dace::vec<acc_t, W> vacc_t;  // one output beat
 
 // A run-time configuration pin, as forge's 32-bit config fields (loopCount, len): the
 // CSR manager drives them and the block samples them at start (forge D130). run_bench.tcl

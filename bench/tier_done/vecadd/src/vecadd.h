@@ -22,7 +22,8 @@ static_assert(N % W == 0, "N must be a multiple of W");
 // NPBench / snax-forge kernels/polybench/vecadd.py:  C[:] = A + B
 // Every array is one axis port of W-lane beats, read or written once, in order.
 // loop_count: beats in the run (N / W), forge's loopCount.
-void vecadd(const vec_t A[NB], const vec_t B[NB], vec_t C[NB], cfg_t loop_count);
+// C's lanes are acc_t: each lane's sum at the outputs' type (lanes.h).
+void vecadd(const vec_t A[NB], const vec_t B[NB], vacc_t C[NB], cfg_t loop_count);
 
 // Case 3 top, generated into dace/w<W>/vecadd_dace.cpp by bench/gen/gen_dace.py.
 void vecadd_dace(const vec_t A[NB], const vec_t B[NB], vec_t C[NB], cfg_t loop_count);
