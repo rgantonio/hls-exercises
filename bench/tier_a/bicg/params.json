@@ -12,6 +12,13 @@
   "W": [8],
   "iface": "axis",
   "axis": ["A", "p", "r", "q", "s"],
+  "streams": {
+    "A": {"array": "A", "lanes": "W", "beats": "m * n // W", "index": "b * W + l"},
+    "p": {"array": "p", "lanes": "W", "beats": "m * n // W", "index": "(b % (n // W)) * W + l"},
+    "r": {"array": "r", "lanes": "1", "beats": "m", "index": "b"},
+    "q": {"array": "q", "lanes": "1", "beats": "m", "index": "b"},
+    "s": {"array": "s", "lanes": "W", "beats": "n // W", "index": "b * W + l"}
+  },
   "axis_register_mode": "off",
   "valid": "n % W == 0 and n <= 64",
   "config": {"loop_count": "m * n // W", "len": "n // W"},
