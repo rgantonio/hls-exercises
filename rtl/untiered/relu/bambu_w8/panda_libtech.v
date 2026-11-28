@@ -1,7 +1,7 @@
 // 
 // Politecnico di Milano
-// Code created using PandA - Version: PandA 2026.11 - Revision cda4db2e724df357f749c0c41b12bdc065462ced-HEAD - Date 2026-11-05T10:05:39
-// Bambu executed with: 'bambu' '--top-fname=relu' '--device-name=nangate45' '--clock-period=10' '--compiler=I386_CLANG16' '--generate-interface=INFER' '-DDATA_T=int64_t' '-DSIZE_N=512' '-DBAMBU_LANES=8' '--std=c++14' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/include/bambu' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/tier_untiered/relu/src' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/tier_untiered/relu/vectors/n512' 'relu.cpp'
+// Code created using PandA - Version: PandA 2026.11 - Revision cda4db2e724df357f749c0c41b12bdc065462ced-HEAD - Date 2026-11-28T10:14:32
+// Bambu executed with: 'bambu' '--top-fname=relu' '--device-name=nangate45' '--clock-period=10' '--compiler=I386_CLANG16' '--generate-interface=INFER' '-DDATA_T=int8_t' '-DACC_T=int32_t' '-DSIZE_N=4096' '-DBAMBU_LANES=8' '--std=c++14' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/include/bambu' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/tier_untiered/relu/src' '-I/users/micas/rantonio/no_backup/kul_main/hls-exercises/bench/tier_untiered/relu/vectors/n4096' 'relu.cpp'
 // 
 // Send any bug to: panda-info@polimi.it
 // ************************************************************************
@@ -227,28 +227,6 @@ module ui_add_node_FU(in1,
   // OUT
   output [BITSIZE_out1-1:0] out1;
   assign out1 = in1 + in2;
-endmodule
-`endif
-
-// This component is part of the PANDA/BAMBU IP LIBRARY
-// Copyright (C) 2004-2026 Politecnico di Milano
-// Author(s): Fabrizio Ferrandi <fabrizio.ferrandi@polimi.it>
-// License: MIT
-`ifndef _ui_and_node_FU_DEFINED
-`define _ui_and_node_FU_DEFINED
-`timescale 1ns / 1ps
-module ui_and_node_FU(in1,
-  in2,
-  out1);
-  parameter BITSIZE_in1=1,
-    BITSIZE_in2=1,
-    BITSIZE_out1=1;
-  // IN
-  input [BITSIZE_in1-1:0] in1;
-  input [BITSIZE_in2-1:0] in2;
-  // OUT
-  output [BITSIZE_out1-1:0] out1;
-  assign out1 = in1 & in2;
 endmodule
 `endif
 

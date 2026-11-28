@@ -1,46 +1,34 @@
 # dot
 
-$$\mathit{out} = \sum_{i=0}^{N-1} A_i B_i, \quad \text{int64}$$
+$$\mathit{out} = \sum_{i=0}^{N-1} A_i B_i, \quad A, B \text{ int8},\ \mathit{out} \text{ int32}$$
 
-snax-forge `kernels/polybench/dot.py`, with `recipes/dot.json` (vmul then an adder tree) and `recipes/dot_serial.json` (vmul then an accumulator), both chaining two accelerators through L1. dot is parked in forge until M13, so forge rows come later. The plan is in `docs/HLS_VS_FORGE.md`.
+snax-forge `kernels/polybench/dot.py`, with `recipes/dot.json` (vmul then an adder tree) and `recipes/dot_serial.json` (vmul then an accumulator), both chaining two accelerators through L1, at forge's `i8` preset: int8 in, int32 products, sums and output (snax-forge-experiments X118). The plan is in `docs/HLS_VS_FORGE.md`.
 
 ## Ports
 
-Axis (A, B, out (one beat)): one valid-ready port per array, each beat W lanes of 64 bits, as forge's `Decoupled(Vec(lanes, UInt(64)))`. Control is `ap_ctrl_hs`. The testbench packs forge's vectors into beats and checks every output exactly.
+Axis (A, B, out): one valid-ready port per array. At W = 8 an input beat (`vec_t`) is 8 int8 lanes, 64 bits; `out` carries one int32 (`acc_t`) per result. Control is `ap_ctrl_hs`. The testbench packs forge's vectors into beats and checks every output exactly.
 
-Run-time pins, as forge's `Accumulator`: `loop_count` (beats in the run, N / W) and `len` (beats per result, T), 32-bit plain inputs read at `ap_start`. A result leaves every `len` beats and at the last beat, and the sum restarts. The testbench sets `len = loop_count`, so one sum. DaCe's top takes `len` too but has no restart, so it ignores it. The size reaches the hardware only through the pins, so every size runs on one hardware point per case and W (`rtl/done/dot/<case>_w<W>/`).
+Run-time pins, as forge's `Accumulator`: `loop_count` (beats in the run, N / W) and `len` (beats per result, T), 32 bits with `ap_vld`, pulsed with the start. A result leaves every `len` beats and at the last beat, and the sum restarts. The testbench sets `len = loop_count`, so one sum. The size reaches the hardware only through the pins, so a size runs on the hardware point `rtl/done/dot/opt_w8/`.
 
 ## Cases
 
 | Case | Top | What runs |
 |---|---|---|
 | `opt` | `dot` (`src/dot.cpp`) | `directives_opt.tcl`: `BEAT` pipelined at II = 1, `LANE` unrolled, so a whole beat goes through every cycle. |
-| `dace` | `dot_dace` (`dace/w<W>/`) | DaCe's default is two loops: `A * B` into a transient array `__tmp0[N]`, then the sum over it, which is forge's "vmul then vsum through L1" inside one block. The array is a RAM inside the block (BRAM in the estimate), sized for n512, the largest size: its depth is a design-time bound, so this hardware takes runs up to N = 512. As for `vsum`, W = 1 only. |
 
-Sizes n64 and n512 (the pins' values), W = 1, 2, 4, 8 and 16 (hardware).
+Size n4096 (full-range random data, `vectors/n4096/`), W = 8. Bambu builds the same source (`bench/bambu.py`, `rtl/done/dot/bambu_w8/`).
 
 ## What to expect
 
-- `opt`: about $N/W$ plus a deeper pipeline (W multipliers, an adder tree, one accumulator). This is the fused form, with no buffer between multiply and sum.
-- `dace`: about $2N$ plus two depths, because its two loops run one after the other.
+- `opt`: $N/W$ = 512 beats plus the pipeline depth (8 int8 × int8 multipliers, an adder tree, one int32 accumulator). This is the fused form, with no buffer between multiply and sum.
+- forge's `i8` point: HCMP1 R4b.
 
 ## Results
 
-Rebuilt in HSYN1 (snax-forge-experiments, 5 Nov 2026): `opt` and `dace` at a 10 ns HLS clock, W = 1 to 16. The cycles below are filled by HSYN1 R2 from `snax-forge-experiments/results/hls/hls_cycles.csv`; area, timing and energy per point are in `snax-forge-experiments/results/compare_<tier>.csv`. The earlier results (3.33 ns, `unopt`, W up to 32) are in git history up to cbc2541.
+HCMP1 R4a (28 Nov 2026), 10 ns HLS clock. Cycles are cosim's (RTL simulation) from `ap_start` to `ap_done`, 512 beats. Loop II and iteration latency are csynth's. Area, timing and energy per point come from snax-forge-experiments' `syn/` (HCMP1 R4b). The int64 points (n64, n512, W = 1 to 16) and the `dace` case are in git history up to 0709cf1.
 
-Cycles are cosim's (RTL simulation) from `ap_start` to `ap_done`; beats = elements / W at n512. Loop II and iteration latency are csynth's, per loop in the order named below the table.
+| case | W | size | cycles | cycles / beats | loop II | iteration latency | clock estimate (ns) |
+|---|---|---|---|---|---|---|---|
+| opt | 8 | n4096 | 514 | 1.00 | 1 | 2 | 5.34 |
 
-| case | W | cycles n64 | cycles n512 | cycles / beats (n512) | loop II | iteration latency |
-|---|---|---|---|---|---|---|
-| opt | 1 | 66 | 514 | 1.00 | 1 | 2 |
-| opt | 2 | 34 | 258 | 1.01 | 1 | 2 |
-| opt | 4 | 18 | 130 | 1.02 | 1 | 2 |
-| opt | 8 | 10 | 66 | 1.03 | 1 | 2 |
-| opt | 16 | 6 | 34 | 1.06 | 1 | 2 |
-| dace | 1 | 133 | 1029 | 2.01 | 1 / 1 | 2 / 1 |
-
-Loops: `opt` `BEAT`; `dace` `VITIS_LOOP_37_1`, `VITIS_LOOP_62_1`.
-
-- `opt`: `BEAT`'s iteration latency is 2 at every W, against 3 (W 1 to 4) and 4 (W 8 and 16) at 3.33 ns, so a run takes 1 or 2 fewer cycles.
-- `dace`: both loops are shallower than at 3.33 ns (`VITIS_LOOP_37_1` 3 to 2, `VITIS_LOOP_62_1` 3 to 1), 2 fewer cycles per run.
-- Loop II is 1 at both clocks.
+Loop: `BEAT`. The multipliers are 8 × 8 to 16 bits (`dot_mul_8s_8s_16_1_1.v`).

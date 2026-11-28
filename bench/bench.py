@@ -5,12 +5,12 @@ One entry point for people and for Claude Code. Standard library only, so it
 runs on the Vitis machine without any environment. Plan and conventions:
 docs/HLS_VS_FORGE.md.
 
-  python3 bench/bench.py list    [--tier T] [--kernel K]
-  python3 bench/bench.py run     [--tier T] [--kernel K] [--case C ...] [--size TAG ...]
+  python3 bench/bench.py list    [--tier T] [--kernel K ...]
+  python3 bench/bench.py run     [--tier T] [--kernel K ...] [--case C ...] [--size TAG ...]
                                  [--w N ...] [--clock NS ...] [--no-csim] [--no-cosim]
                                  [-j N] [--dry-run]
-  python3 bench/bench.py collect [--tier T] [--kernel K]   re-read existing projects
-  python3 bench/bench.py check   [--tier T] [--kernel K]   portability of the Verilog
+  python3 bench/bench.py collect [--tier T] [--kernel K ...]   re-read existing projects
+  python3 bench/bench.py check   [--tier T] [--kernel K ...]   portability of the Verilog
   python3 bench/bench.py report  [--tier T]                write the tier's report_<tier>.md again
 
 Every run point is one Vitis project inside the kernel's folder, named
@@ -98,7 +98,7 @@ NOT_PORTABLE = [
 
 
 # ---------------------------------------------------------------- kernels
-def load_kernels(tier: str | None, kernel: str | None) -> list[tuple[Path, dict]]:
+def load_kernels(tier: str | None, kernel: list[str] | None) -> list[tuple[Path, dict]]:
     found = []
     for p in sorted(BENCH.glob("tier_*/*/params.json")):
         params = json.loads(p.read_text())
@@ -106,7 +106,7 @@ def load_kernels(tier: str | None, kernel: str | None) -> list[tuple[Path, dict]
         params.setdefault("tier", p.parent.parent.name.removeprefix("tier_"))
         if tier and params["tier"] != tier:
             continue
-        if kernel and params["kernel"] != kernel:
+        if kernel and params["kernel"] not in kernel:
             continue
         found.append((p.parent, params))
     return found
@@ -831,7 +831,7 @@ def main() -> int:
         p = sub.add_parser(name)
         p.add_argument("--tier", help="done, a, untiered, ... (folder bench/tier_<T>)")
         if name != "report":
-            p.add_argument("--kernel")
+            p.add_argument("--kernel", nargs="+")
         if name in ("list", "run"):
             p.add_argument("--case", nargs="+", choices=CASES)
             p.add_argument("--size", nargs="+", help="size tags, e.g. n64 m38_n42")
