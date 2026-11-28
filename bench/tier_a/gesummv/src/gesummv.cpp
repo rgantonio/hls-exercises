@@ -1,6 +1,7 @@
 // bench/tier_a/gesummv/src/gesummv.cpp
 // Top for case opt. BEAT walks the beats, LANE the W lanes of one. Two dot products a row
-// share x's beat; at the row's last beat they leave as alpha * (A x) + beta * (B x).
+// share x's beat; alpha * (A x) + beta * (B x) is formed every beat and leaves at the row's
+// last. Only the write is in a branch, so Bambu can pipeline the loop.
 #include "gesummv.h"
 
 void gesummv(const vec_t A[NB], const vec_t B[NB], const vec_t x[NB], acc_t out[NC], acc_t alpha, acc_t beta,
@@ -19,14 +20,12 @@ BEAT:
             da += (acc_t)lane(a, l) * (acc_t)lane(xb, l);
             db += (acc_t)lane(bb, l) * (acc_t)lane(xb, l);
         }
-        acc_t ta = (k == 0 ? (acc_t)0 : sa) + da, tb = (k == 0 ? (acc_t)0 : sb) + db;
-        if (k + 1 == T) {
-            out[row++] = (acc_t)((uacc_t)al * (uacc_t)ta + (uacc_t)be * (uacc_t)tb);
-            k = 0;
-        } else {
-            sa = ta;
-            sb = tb;
-            k++;
-        }
+        bool first = k == 0, last = k + 1 == T;
+        acc_t ta = (first ? (acc_t)0 : sa) + da, tb = (first ? (acc_t)0 : sb) + db;
+        acc_t res = (acc_t)((uacc_t)al * (uacc_t)ta + (uacc_t)be * (uacc_t)tb);
+        if (last) out[row++] = res;
+        sa = ta;
+        sb = tb;
+        k = last ? 0 : k + 1;
     }
 }

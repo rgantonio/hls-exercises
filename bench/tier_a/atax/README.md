@@ -12,7 +12,7 @@ Axis, in that order (`src/atax.h`): A row-major, W columns a beat; x's matching 
 
 | Case | Top | What runs |
 |---|---|---|
-| `opt` | `atax` (`src/atax.cpp`) | `directives_opt.tcl`: `BEAT` pipelined at II = 1, `LANE` unrolled: a dot product a row and W multiply-adds of the previous row every cycle. |
+| `opt` | `atax` (`src/atax.cpp`) | `directives_opt.tcl`: `BEAT` (A's beats) and `DRAIN` (the last row, after A) pipelined at II = 1, `LANE` and `DLANE` unrolled: a dot product a row and W multiply-adds of the previous row every cycle. |
 
 Size m64_n64 (full-range random data), W = 8. Bambu builds the same source; XLS's version is dslx-exercises' `kernels/a/atax`.
 

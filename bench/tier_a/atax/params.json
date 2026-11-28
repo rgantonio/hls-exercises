@@ -23,6 +23,6 @@
   "cflags": ["-std=c++14", "-DHLSLIB_SYNTHESIS", "-DAP_INT_MAX_W=4096", "-I{bench}/include", "-I{bench}/gen/dace_include"],
   "tb": "src/tb_atax.cpp",
   "cases": {
-    "opt": {"top": "atax", "src": ["src/atax.cpp"], "per_w": true, "tripcount": {"BEAT": "loop_count + len"}}
+    "opt": {"top": "atax", "src": ["src/atax.cpp"], "per_w": true, "tripcount": {"BEAT": "loop_count", "DRAIN": "len"}}
   }
 }

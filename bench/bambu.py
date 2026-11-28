@@ -5,7 +5,7 @@ For every kernel in bench/tier_<tier>/<kernel>/ (its params.json and src/<kernel
 
   1. build/<tier>/<kernel>/w<W>/<kernel>.cpp   a copy of the source with only #pragma lines added:
      `#pragma HLS interface port=<p> mode=axis` above `void <kernel>(` for every axis port, and
-     `#pragma HLS unroll` on the line after the `LANE:` label (case `bambu`)
+     `#pragma HLS unroll` on the line after each `LANE:` label (or `<name>LANE:`, atax's DLANE) (case `bambu`)
   2. Bambu (BAMBU_BIN, default bambu-2026.11; `bambu` is 2024.10) in its container
      (bench/tools/in_bambu.sh), RTL only, at the largest size
      the point runs (the C arrays need a depth; the run's length is the loop_count pin)
@@ -200,7 +200,7 @@ def source_copy(kdir: Path, params: dict) -> tuple[str, list[str]]:
     """The kernel's source with only #pragma lines added (the case `bambu`); asserted below."""
     k = params["kernel"]
     text = (kdir / "src" / f"{k}.cpp").read_text()
-    lines, out, added = text.splitlines(keepends=True), [], []
+    lines, out, added, lanes = text.splitlines(keepends=True), [], [], 0
     top_re = re.compile(rf"^void\s+{re.escape(k)}\s*\(")
     for i, ln in enumerate(lines):
         if top_re.match(ln):
@@ -208,14 +208,15 @@ def source_copy(kdir: Path, params: dict) -> tuple[str, list[str]]:
             out += new
             added += new
         out.append(ln)
-        if re.match(r"^\s*LANE:\s*$", ln):
+        if re.match(r"^\s*[A-Z]*LANE:\s*$", ln):
             if i + 1 >= len(lines) or not re.match(r"^\s*for\s*\(", lines[i + 1]):
-                sys.exit(f"{kdir.name}: the LANE label is not followed by its for loop")
+                sys.exit(f"{kdir.name}: the {ln.strip()} label is not followed by its for loop")
             out.append("#pragma HLS unroll\n")
             added.append("#pragma HLS unroll\n")
+            lanes += 1
     new_text = "".join(out)
-    if len(added) != len(params["axis"]) + 1:
-        sys.exit(f"{kdir.name}: expected one `void {k}(` and one `LANE:` label, added {added}")
+    if lanes < 1 or len(added) != len(params["axis"]) + lanes:
+        sys.exit(f"{kdir.name}: expected one `void {k}(` and at least one `LANE:` label, added {added}")
     changed = [d for d in difflib.ndiff(text.splitlines(), new_text.splitlines()) if d[:2] in ("+ ", "- ")]
     assert all(d.startswith("+ #pragma ") for d in changed), changed
     return new_text, [a.rstrip("\n") for a in added]
