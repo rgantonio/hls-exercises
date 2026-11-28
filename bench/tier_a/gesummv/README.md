@@ -19,3 +19,15 @@ Size n64 (full-range random data), W = 8. Bambu builds the same source; XLS's ve
 ## What to expect
 
 - 512 beats plus the pipeline depth; 16 int8 × int8 multipliers, two adder trees and two int32 multipliers.
+
+## Results
+
+HCMP1 R7b (28 Nov 2026), 10 ns HLS clock. Vitis's cycles are cosim's (RTL simulation) from `ap_start` to `ap_done`; loop II and iteration latency are csynth's. Bambu's (2026.11) are its testbench's, `tb/gesummv_tb.sv`: `cycles` from the start pulse to the last output beat, `cycles_done` from the start pulse to `done_port`. Area, timing and energy per point come from snax-forge-experiments' `syn/` (HCMP1 R8).
+
+| case | W | size | cycles | BEAT trips | loop II | iteration latency | clock estimate (ns) |
+|---|---|---|---|---|---|---|---|
+| opt | 8 | n64 | 514 | 512 | 1 | 2 | 5.34 |
+
+Loop: `BEAT`. DSP 0, no RAM (`rtl/a/gesummv/opt_w8/filelist.f` has no `# ram:` line).
+
+- Bambu: 1,599 cycles (`cycles_done` 1,601), about 3 a beat: Bambu does not pipeline `BEAT`; every output matches, the stall run passes.
