@@ -17,16 +17,17 @@
 #define STR2(x) #x
 #define STR(x) STR2(x)
 
-static vec_t x[NB], y[NB], y_out[NB];
+static vec_t x[NB];
+static vacc_t y[NB], y_out[NB];
 
 int main() {
     for (int b = 0; b < NB; b++)
         for (int l = 0; l < W; l++) {
             set_lane(x[b], l, (data_t)IN_x[b * W + l]);
-            set_lane(y[b], l, (data_t)IN_y[b * W + l]);
+            set_lane(y[b], l, (acc_t)IN_y[b * W + l]);
         }
 
-    DUT(x, y, y_out, (data_t)IN_alpha[0], (cfg_t)CFG_LOOP_COUNT);
+    DUT(x, y, y_out, (acc_t)IN_alpha[0], (cfg_t)CFG_LOOP_COUNT);
 
     int bad = 0;
     for (int b = 0; b < NB; b++)

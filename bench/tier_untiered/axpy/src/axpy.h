@@ -24,7 +24,8 @@ static_assert(N % W == 0, "the elements must be a multiple of W");
 // on y and leaves on y_out. alpha is a scalar: forge would hold it in a CSR, so here it
 // is a run-time pin like loop_count (data plus ap_vld, read once per run).
 // loop_count: beats in the run (N / W), forge's loopCount.
-void axpy(const vec_t x[NB], const vec_t y[NB], vec_t y_out[NB], data_t alpha, cfg_t loop_count);
+// x is data_t; y, y_out and alpha are acc_t, the outputs' type (lanes.h).
+void axpy(const vec_t x[NB], const vacc_t y[NB], vacc_t y_out[NB], acc_t alpha, cfg_t loop_count);
 
 // Case 3 top, generated into dace/w<W>/axpy_dace.cpp by bench/gen/gen_dace.py.
 void axpy_dace(const vec_t x[NB], const vec_t y[NB], vec_t y_out[NB], data_t alpha, cfg_t loop_count);

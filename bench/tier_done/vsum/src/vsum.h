@@ -25,7 +25,8 @@ const int NOUT = 1;  // results per run here: len = loop_count, so one sum
 // Run-time pins, as forge's Accumulator: loop_count, the beats in the run (N / W),
 // and len, the beats per result (T). A result leaves every len beats and at the
 // last beat, and the sum restarts. The testbench sets len = loop_count (one sum).
-void vsum(const vec_t A[NB], data_t out[NOUT], cfg_t loop_count, cfg_t len);
+// The sums at acc_t, the outputs' type (lanes.h).
+void vsum(const vec_t A[NB], acc_t out[NOUT], cfg_t loop_count, cfg_t len);
 
 // Case 3 top, generated into dace/w<W>/vsum_dace.cpp by bench/gen/gen_dace.py.
 void vsum_dace(const vec_t A[NB], data_t out[NOUT], cfg_t loop_count, cfg_t len);
