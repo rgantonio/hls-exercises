@@ -1,4 +1,4 @@
-common.svh: dslx-exercises 05d938d5c27464940ca9aef30818ccdcab6b48e8, tb/common.svh, unchanged.
-<kernel>_tb.sv: from dslx-exercises' tb/<kernel>_tb.sv at the same commit, with bambu_ctl (bambu.svh)
+common.svh: dslx-exercises 513d5a8131f8482eb4035a7039a20d1fcf6a9f97, tb/common.svh, unchanged (beat_src and beat_chk with a lane width EW).
+<kernel>_tb.sv: from dslx-exercises' tb/<kernel>_tb.sv (05d938d5c27464940ca9aef30818ccdcab6b48e8; vecadd, relu and dot given EI and EO at 513d5a8), with bambu_ctl (bambu.svh)
 in place of the cfg channel, Bambu's port names, the top module as `DUT, and cycles_done added.
 bambu.svh: written for hls-exercises (BAM2).
