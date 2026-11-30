@@ -38,6 +38,16 @@ Written by `bench/bambu.py` from `results_staging/bambu_cycles.csv`. Case `bambu
 |---|---|---|---|---|---|
 | 8 | 6 | BB2 not possible | 1025 | 127 | yes |
 
+## matvec_row
+
+| size | W = 8 |
+|---|---|
+| m64_n64 | 513 (1.00) |
+
+| W | FSM states | loop pipelining | cycles_done (m64_n64) | latency (m64_n64) | portable |
+|---|---|---|---|---|---|
+| 8 | 8 | BB2 II=1 lat=2 | 514 | 8 | yes |
+
 ## relu
 
 | size | W = 8 |
