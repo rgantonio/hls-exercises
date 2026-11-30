@@ -2,7 +2,7 @@
 
 $$q_i = \sum_{j=0}^{N-1} A_{ij} p_j, \quad A, p \text{ int8},\ q \text{ int32}$$
 
-snax-forge `kernels/blas/matvec.py` in its column form (`recipes/matvec/matvec_v7.json`), at forge's `i8` preset: int8 in, int32 products, sums and outputs (snax-forge-experiments X118). The row form is dot's hardware with `len`, so it has no folder of its own. The plan is in `docs/HLS_VS_FORGE.md`.
+snax-forge `kernels/blas/matvec.py` in its column form (`recipes/matvec/matvec_v7.json`), at forge's `i8` preset: int8 in, int32 products, sums and outputs (snax-forge-experiments X118). The row form is dot's hardware with `len`: `matvec_row`. The plan is in `docs/HLS_VS_FORGE.md`.
 
 ## Ports
 

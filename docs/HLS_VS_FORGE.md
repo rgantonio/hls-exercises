@@ -378,7 +378,7 @@ The sizes are a proposal until forge's tier A recipes set theirs (`docs/SIZES.md
 
 Since HSYN1 (W = 1 to 16, `opt` and `dace`): 28 hardware points, 56 run points. The earlier sweeps (W = 1, 4, 8, then 1 to 32, with `unopt`) are in git history up to cbc2541. The two DaCe points with a RAM (`rowsum`, `axpy`) are parked in synthesis. **Status:** HLS side done (1aa2298); findings in each kernel's README. `matadd` and `rowsum` turned out to be `vecadd` and `vsum` exactly (same Verilog apart from names), which confirms that the 2-D shape and the restart live in the streamer and the pins.
 
-`matvec_col` (HCMP1, X118): matvec's column form (`recipes/matvec/matvec_v7.json`) at `i8`, m64_n64, W = 8: A a strip of W rows at a time, p again for every strip, q a beat of W sums a strip. Its row form is `dot`'s hardware with `len`.
+`matvec_col` (HCMP1, X118): matvec's column form (`recipes/matvec/matvec_v7.json`) at `i8`, m64_n64, W = 8: A a strip of W rows at a time, p again for every strip, q a beat of W sums a strip. Its row form is `dot`'s hardware with `len`; `matvec_row` (HCMP1, 30 Nov 2026) builds it as its own top, A row by row and p again for every row, for §B's figure.
 
 ### Later tiers
 
